@@ -298,6 +298,10 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div id="tierFilters" class="flex flex-wrap gap-2"></div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="refreshRecBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 inline-flex items-center gap-1 transition-colors">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span data-i18n="btnRefreshRec"></span>
+            </button>
             <button id="liveApiFetchBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50 inline-flex items-center gap-1 transition-colors">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
               <span data-i18n="btnFetchApi"></span>
@@ -322,6 +326,9 @@
         </div>
 
         <div id="recommendationCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div class="mt-5 flex justify-center">
+          <button id="loadMoreRecBtn" type="button" class="hidden px-5 py-2.5 rounded-xl border border-indigo-300 dark:border-indigo-700 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"></button>
+        </div>
 
         <!-- AI Handoff -->
         <div class="mt-8 p-5 rounded-2xl bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-indigo-950/50 dark:via-slate-900 dark:to-violet-950/40 border border-indigo-200/80 dark:border-indigo-800/70">
@@ -590,6 +597,8 @@
       hobbies: new Set(['skincare', 'fashion', 'living']),
       tierFilter: 'all',
       lastMatches: [],
+      recSeed: 0,
+      recLimit: 8,
       qrTab: 'site',
       agentCfg: { siteUrl: '', gptUrl: 'https://chatgpt.com/', gemUrl: 'https://gemini.google.com/', apiUrl: '' }
     };
@@ -644,7 +653,29 @@
         setupG3Title: '3. Claude / Cursor / 其他 Agent', setupG3Desc: '放入 Claude Project Knowledge 或本地 <code>skills/korea-shopping-advisor/SKILL.md</code> 目录，跨平台无缝通用。',
         cfgTitle: '自定义你的专属 Agent 链接（仿 K-Job for Me 扫码分享）',
         cfgDesc: '填入你发布的 Custom GPT / Gemini Gem 链接与网页公网地址，保存后自动更新页面按钮和二维码（支持带参数分享给朋友，无需改代码）。',
-        btnOpenQr: '打开分享二维码', cfgSiteLabel: '公网网页地址（部署后填入）', cfgGptLabel: '你的 ChatGPT Custom GPT 链接', cfgGemLabel: '你的 Gemini Gem / 专属链接', cfgApiLabel: 'FastAPI 后端地址（可选，用于实时 API/快照）', btnFetchApi: '拉取后端 API', apiNotConfigured: '请先在下方「自定义链接」填入 FastAPI 后端地址', apiFetching: '正在请求后端 API...', apiError: '后端未启动或无法访问，已保持本地参考数据', apiLiveOk: '已拉取 Naver 官方 API（{n} 条 · B级）', apiSnapOk: '已拉取离线快照（{n} 条 · C级）',
+        btnOpenQr: '打开分享二维码', cfgSiteLabel: '公网网页地址（部署后填入）', cfgGptLabel: '你的 ChatGPT Custom GPT 链接', cfgGemLabel: '你的 Gemini Gem / 专属链接', cfgApiLabel: 'FastAPI 后端地址（可选，用于实时 API/快照）', btnFetchApi: '拉取后端 API',
+        btnRefreshRec: '换一批',
+        btnLoadMore: '查看更多 ({n} 件可展开)',
+        toastRefreshed: '已为你切换另一批符合条件的推荐',
+        showingCount: '已显示 {shown} / {total} 件',
+        dynTierTrust: {
+          value: '优先筛选 로켓배송 / 브랜드스토어 / 多件装单价更低的正品链接。',
+          budget: '对比 Daiso / 散装补充装 / 高性价比平替，先算单位成本。',
+          premium: '认准官方旗舰店 / 百货专柜 / 完整官方 A/S 与认证标识。',
+          offline: '急用可前往 Olive Young (오늘드림)、Daiso、Emart 或附近药局自提。'
+        },
+        dynTierUnit: {
+          value: '点击直达对比单价与优惠券',
+          budget: '入门/平替/小包装 · 按件比价',
+          premium: '官方正品/口碑旗舰/礼盒装',
+          offline: '门店自提/당일배송 即时购买'
+        },
+        dynTierName: {
+          value: '{q} · 跨平台高性价比检索',
+          budget: '{q} · 入门省钱/平替检索',
+          premium: '{q} · 旗舰正品/高端检索',
+          offline: '{q} · 线下救急/即时达检索'
+        }, apiNotConfigured: '请先在下方「自定义链接」填入 FastAPI 后端地址', apiFetching: '正在请求后端 API...', apiError: '后端未启动或无法访问，已保持本地参考数据', apiLiveOk: '已拉取 Naver 官方 API（{n} 条 · B级）', apiSnapOk: '已拉取离线快照（{n} 条 · C级）',
         btnSaveCfg: '保存并更新链接', btnCopyCfgShare: '复制带专属 Agent 的分享链接', cfgSaved: '已保存并更新页面跳转与二维码',
         faqTitle: '常见问题',
         footerText: 'K-Shop for Me · 独立跨平台韩国购物推荐与比价工作台 · 不收集任何个人隐私与账号信息，下单前请务必在对应官方平台核对实时价格与退换规则。',
@@ -780,7 +811,29 @@
         setupG3Title: '3. Claude / Cursor / 기타 에이전트', setupG3Desc: 'Claude Project Knowledge 또는 <code>skills/korea-shopping-advisor/SKILL.md</code>에 추가하면 동일하게 동작합니다.',
         cfgTitle: '나만의 전용 Agent 링크 설정 (QR 공유)',
         cfgDesc: '배포한 웹사이트 주소와 Custom GPT / Gemini Gem 링크를 저장하면 버튼과 QR 코드가 자동 갱신됩니다.',
-        btnOpenQr: '공유 QR 열기', cfgSiteLabel: '공개 웹사이트 주소 (배포 후 입력)', cfgGptLabel: 'ChatGPT Custom GPT 링크', cfgGemLabel: 'Gemini Gem / 전용 링크', cfgApiLabel: 'FastAPI 백엔드 주소 (선택, API/스냅샷 연동)', btnFetchApi: '백엔드 API 조회', apiNotConfigured: '하단 설정에 FastAPI 백엔드 주소를 먼저 입력하세요', apiFetching: '백엔드 API 요청 중...', apiError: '백엔드에 연결할 수 없어 로컬 참고 데이터를 유지합니다', apiLiveOk: 'Naver 공식 API 조회 완료 ({n}건 · B급)', apiSnapOk: '오프라인 스냅샷 조회 완료 ({n}건 · C급)',
+        btnOpenQr: '공유 QR 열기', cfgSiteLabel: '공개 웹사이트 주소 (배포 후 입력)', cfgGptLabel: 'ChatGPT Custom GPT 링크', cfgGemLabel: 'Gemini Gem / 전용 링크', cfgApiLabel: 'FastAPI 백엔드 주소 (선택, API/스냅샷 연동)', btnFetchApi: '백엔드 API 조회',
+        btnRefreshRec: '다른 추천 보기',
+        btnLoadMore: '더 보기 ({n}개 추가)',
+        toastRefreshed: '조건에 맞는 다른 추천으로 바꿨습니다',
+        showingCount: '{shown} / {total}개 표시 중',
+        dynTierTrust: {
+          value: '로켓배송/공식 브랜드스토어 우선, 단위 가격 비교 권장.',
+          budget: '다이소/리필/가성비 대안 위주로 단가 먼저 확인하세요.',
+          premium: '공식몰/백화점관/정품 인증 및 공식 A/S 여부 확인 필수.',
+          offline: '급할 땐 올리브영 오늘드림, 다이소, 이마트, 근처 약국 이용.'
+        },
+        dynTierUnit: {
+          value: '바로가기에서 실시간 단가/쿠폰 확인',
+          budget: '입문/소용량/가성비 라인 비교',
+          premium: '공식 정품/프리미엄/선물 세트',
+          offline: '오늘드림/매장 픽업 즉시 구매'
+        },
+        dynTierName: {
+          value: '{q} · 전 플랫폼 가성비 검색',
+          budget: '{q} · 입문/저가 가성비 검색',
+          premium: '{q} · 프리미엄/공식 정품 검색',
+          offline: '{q} · 오프라인/즉시 구매 검색'
+        }, apiNotConfigured: '하단 설정에 FastAPI 백엔드 주소를 먼저 입력하세요', apiFetching: '백엔드 API 요청 중...', apiError: '백엔드에 연결할 수 없어 로컬 참고 데이터를 유지합니다', apiLiveOk: 'Naver 공식 API 조회 완료 ({n}건 · B급)', apiSnapOk: '오프라인 스냅샷 조회 완료 ({n}건 · C급)',
         btnSaveCfg: '저장 및 링크 업데이트', btnCopyCfgShare: '전용 Agent 포함 공유 링크 복사', cfgSaved: '저장 및 버튼/QR 업데이트 완료',
         faqTitle: '자주 묻는 질문',
         footerText: 'K-Shop for Me · 독립 크로스플랫폼 한국 쇼핑 비교 워크벤치 · 개인정보를 서버에 저장하지 않습니다. 결제 전 공식 페이지에서 실시간 가격과 반품 조건을 꼭 확인하세요.',
@@ -915,7 +968,29 @@
         setupG3Title: '3. Claude / Cursor / Other Agents', setupG3Desc: 'Add to Claude Project Knowledge or place in <code>skills/korea-shopping-advisor/SKILL.md</code>.',
         cfgTitle: 'Custom Agent links (for QR sharing)',
         cfgDesc: 'Add your deployed public URL and Custom GPT / Gemini Gem links to update buttons and QR codes automatically.',
-        btnOpenQr: 'Open Share QR', cfgSiteLabel: 'Public website URL (after deploy)', cfgGptLabel: 'Your ChatGPT Custom GPT URL', cfgGemLabel: 'Your Gemini Gem URL', cfgApiLabel: 'FastAPI backend URL (optional, live API/snapshot)', btnFetchApi: 'Fetch Backend API', apiNotConfigured: 'Enter your FastAPI backend URL in Setup first', apiFetching: 'Fetching backend API...', apiError: 'Backend unreachable; keeping local reference data', apiLiveOk: 'Loaded Naver official API ({n} items · Grade B)', apiSnapOk: 'Loaded offline snapshot ({n} items · Grade C)',
+        btnOpenQr: 'Open Share QR', cfgSiteLabel: 'Public website URL (after deploy)', cfgGptLabel: 'Your ChatGPT Custom GPT URL', cfgGemLabel: 'Your Gemini Gem URL', cfgApiLabel: 'FastAPI backend URL (optional, live API/snapshot)', btnFetchApi: 'Fetch Backend API',
+        btnRefreshRec: 'Shuffle picks',
+        btnLoadMore: 'Show more ({n} left)',
+        toastRefreshed: 'Rotated to another batch of matching picks',
+        showingCount: 'Showing {shown} / {total}',
+        dynTierTrust: {
+          value: 'Prefer Rocket / official brand stores and check unit price first.',
+          budget: 'Compare Daiso, refills, and budget multipacks by unit cost.',
+          premium: 'Check official mall / department store warranty and certification.',
+          offline: 'For urgent pickup check Olive Young Today Dream, Daiso, or Emart.'
+        },
+        dynTierUnit: {
+          value: 'Check live unit price & coupons',
+          budget: 'Starter / refill / budget line',
+          premium: 'Official flagship / gift set',
+          offline: 'Store pickup / same-day delivery'
+        },
+        dynTierName: {
+          value: '{q} · Cross-platform Value Search',
+          budget: '{q} · Budget / Starter Search',
+          premium: '{q} · Flagship / Official Search',
+          offline: '{q} · In-store / Same-day Search'
+        }, apiNotConfigured: 'Enter your FastAPI backend URL in Setup first', apiFetching: 'Fetching backend API...', apiError: 'Backend unreachable; keeping local reference data', apiLiveOk: 'Loaded Naver official API ({n} items · Grade B)', apiSnapOk: 'Loaded offline snapshot ({n} items · Grade C)',
         btnSaveCfg: 'Save & update links', btnCopyCfgShare: 'Copy share link with Agent params', cfgSaved: 'Saved and updated buttons/QR',
         faqTitle: 'Frequently asked questions',
         footerText: 'K-Shop for Me · Independent cross-platform Korea shopping workbench · No personal data is stored on any server. Always verify live prices and return terms at checkout.',
@@ -1035,20 +1110,52 @@
     ];
 
     const CATALOG = [
-      { id: 'b1', cat: 'beauty', tier: 'value', name: { zh: 'Round Lab 白桦树保湿防晒霜', ko: '라운드랩 자작나무 수분 선크림 기획', en: 'Round Lab Birch Juice Moisturizing Sunscreen' }, koQuery: '라운드랩 자작나무 수분 선크림 기획', priceMin: 17000, priceMax: 24000, unit: { zh: '约 340~480 KRW/ml (常见 1+1)', ko: '약 340~480 KRW/ml (1+1 기획)', en: '~340-480 KRW/ml (1+1 sets)' }, tags: ['混油痘肌', '干皮缺水', '敏感泛红', 'skincare', '선크림', '防晒', 'sunscreen'], platforms: ['oliveyoung', 'coupang', 'naver'], trust: { zh: '认准 올리브영 기획세트 或 Coupang 로켓배송；化해 查成分温和。', ko: '올리브영 기획세트 또는 쿠팡 로켓배송 우선, 화해 성분 확인 권장.', en: 'Prefer Olive Young bundles or Coupang Rocket; verify ingredients on Hwahae.' } },
+      // === BEAUTY (all 4 tiers) ===
+      { id: 'b1', cat: 'beauty', tier: 'value', name: { zh: 'Round Lab 白桦树保湿防晒霜', ko: '라운드랩 자작나무 수분 선크림 기획', en: 'Round Lab Birch Juice Moisturizing Sunscreen' }, koQuery: '라운드랩 자작나무 수분 선크림 기획', priceMin: 17000, priceMax: 24000, unit: { zh: '约 340~480 KRW/ml (常见 1+1)', ko: '약 340~480 KRW/ml (1+1 기획)', en: '~340-480 KRW/ml (1+1 sets)' }, tags: ['混油痘肌', '干皮缺水', '敏感泛红', 'skincare', '선크림', '防晒', 'sunscreen'], platforms: ['oliveyoung', 'coupang', 'naver'], trust: { zh: '认准 올리브영 기획세트 或 Coupang 로켓배송；화해 查成分温和。', ko: '올리브영 기획세트 또는 쿠팡 로켓배송 우선, 화해 성분 확인 권장.', en: 'Prefer Olive Young bundles or Coupang Rocket; verify ingredients on Hwahae.' } },
       { id: 'b2', cat: 'beauty', tier: 'budget', name: { zh: 'Skin1004 积雪草水感防晒', ko: '스킨1004 히알루 시카 워터핏 선세럼', en: 'Skin1004 Hyalu-Cica Water-Fit Sun Serum' }, koQuery: '스킨1004 히알루 시카 워터핏 선세럼', priceMin: 11000, priceMax: 16500, unit: { zh: '约 220~330 KRW/ml', ko: '약 220~330 KRW/ml', en: '~220-330 KRW/ml' }, tags: ['skincare', '선크림', '防晒', 'sunscreen'], platforms: ['coupang', 'oliveyoung', 'daiso'], trust: { zh: '学生党日常高性价比之选；急用也可看 Daiso 平价线。', ko: '데일리 가성비 추천. 급할 땐 다이소 뷰티라인도 대안입니다.', en: 'Great everyday value; Daiso offers budget backup options.' } },
-      { id: 'b3', cat: 'beauty', tier: 'premium', name: { zh: 'Dr.G 温和修护面霜企划套', ko: '닥터지 레드 블레미쉬 클리어 수딩 크림 기획', en: 'Dr.G Red Blemish Clear Soothing Cream Set' }, koQuery: '닥터지 레드 블레미쉬 클리어 수딩 크림 기획', priceMin: 26000, priceMax: 38000, unit: { zh: '套装附赠中样更划算', ko: '증정품 포함 기획세트 유리', en: 'Bundle includes travel sizes' }, tags: ['skincare', '敏感泛红', '보습', '保湿'], platforms: ['oliveyoung', 'naver', 'ssg'], trust: { zh: '优先 Olive Young 官方或 네이버 브랜드스토어，올영세일 入手最划算。', ko: '올영 공식 또는 네이버 브랜드스토어 우선, 올영세일 시기 유리.', en: 'Buy from official stores; best during quarterly Olive Young sales.' } },
+      { id: 'b3', cat: 'beauty', tier: 'premium', name: { zh: 'Dr.G 温和修护面霜企划套', ko: '닥터지 레드 블레미쉬 클리어 수딩 크림 기획', en: 'Dr.G Red Blemish Clear Soothing Cream Set' }, koQuery: '닥터지 레드 블레미쉬 클리어 수딩 크림 기획', priceMin: 26000, priceMax: 38000, unit: { zh: '套装附赠中样更划算', ko: '증정품 포함 기획세트 유리', en: 'Bundle includes travel sizes' }, tags: ['skincare', '敏感泛红', '보습', '保湿', '面霜', 'cream'], platforms: ['oliveyoung', 'naver', 'ssg'], trust: { zh: '优先 Olive Young 官方或 네이버 브랜드스토어，올영세일 入手最划算。', ko: '올영 공식 또는 네이버 브랜드스토어 우선, 올영세일 시기 유리.', en: 'Buy from official stores; best during quarterly Olive Young sales.' } },
       { id: 'b4', cat: 'beauty', tier: 'offline', name: { zh: 'Olive Young / Daiso 线下即时防晒修复', ko: '올리브영 오늘드림 선크림', en: 'Olive Young Today Dream / In-store Pickup' }, koQuery: '올리브영 오늘드림 선크림', priceMin: 5000, priceMax: 20000, unit: { zh: '오늘드림 3小时送达或门店自提', ko: '오늘드림 당일 배송/매장 픽업', en: '3-hr delivery or store pickup' }, tags: ['skincare', 'tourist', '선크림', '防晒'], platforms: ['oliveyoung', 'daiso'], trust: { zh: '旅游/急用直接进店，符合条件门店满 15,000 韩元可即时退税。', ko: '급할 땐 오프라인 즉시 구매. 관광객은 택스리펀 가능 매장 확인.', en: 'Fastest option; eligible tourists can claim instant tax refund.' } },
+      { id: 'b5', cat: 'beauty', tier: 'value', name: { zh: 'Torriden 玻尿酸保湿精华 1+1', ko: '토리든 다이브인 세럼 더블 기획', en: 'Torriden Dive-In Hyaluronic Serum Duo' }, koQuery: '토리든 다이브인 세럼 더블 기획', priceMin: 22000, priceMax: 34000, unit: { zh: '约 220~340 KRW/ml', ko: '약 220~340 KRW/ml', en: '~220-340 KRW/ml' }, tags: ['skincare', '精华', '세럼', 'serum', '保湿', '干皮缺水'], platforms: ['oliveyoung', 'coupang', 'naver'], trust: { zh: '认准 올영 1+1 双支装，注意生产日期。', ko: '올영 더블기획 정품과 제조일자 확인.', en: 'Pick official double-pack sets and check expiry.' } },
+      { id: 'b6', cat: 'beauty', tier: 'budget', name: { zh: 'VT / Daiso 积雪草修护面膜贴', ko: '다이소 VT 리들샷 마스크팩', en: 'VT / Daiso Cica Sheet Masks' }, koQuery: 'VT 시카 마스크팩 대용량', priceMin: 5000, priceMax: 16000, unit: { zh: '约 500~1,000 KRW/片', ko: '약 500~1,000 KRW/매', en: '~500-1,000 KRW/sheet' }, tags: ['skincare', '面膜', '마스크팩', 'mask'], platforms: ['daiso', 'oliveyoung', 'coupang'], trust: { zh: '大盒装单价更低，敏感肌先看화해成分表。', ko: '대용량 단가 유리, 민감피부는 화해 성분 확인.', en: 'Bulk packs lower cost per sheet; check ingredients.' } },
+
+      // === ELECTRONICS (all 4 tiers) ===
       { id: 'e1', cat: 'electronics', tier: 'value', name: { zh: 'JMW / Unix 负离子吹风机 (220V KC)', ko: 'JMW 터보 드라이기 KC인증', en: 'JMW / Unix BLDC Hair Dryer (220V KC)' }, koQuery: 'JMW 터보 드라이기 KC인증', priceMin: 59000, priceMax: 95000, unit: { zh: 'BLDC 电机 · 官方 A/S', ko: 'BLDC 모터 · 국내 공식 A/S', en: 'Long-life BLDC · official A/S' }, tags: ['electronics', 'living', '드라이기', '吹风机', 'dryer'], platforms: ['danawa', 'coupang', 'naver'], trust: { zh: '韩国本土 220V/60Hz 圆孔插头 + KC 安全认证。', ko: '국내 정발 220V/60Hz 및 KC 안전인증 확인 필수.', en: 'Native 220V/60Hz Type C/F plug with KC certification.' } },
-      { id: 'e2', cat: 'electronics', tier: 'budget', name: { zh: 'Shinil 折叠便携吹风机 (220V)', ko: '신일 헤어드라이기 접이식 220V', en: 'Shinil Foldable Hair Dryer (220V)' }, koQuery: '신일 헤어드라이기 접이식 220V', priceMin: 18000, priceMax: 35000, unit: { zh: '宿舍/租房轻便入门款', ko: '자취/기숙사 가성비 입문용', en: 'Compact dorm starter pick' }, tags: ['electronics', 'study', '드라이기', '吹风机'], platforms: ['coupang', 'daiso', 'gmarket'], trust: { zh: '确认标注 KC 인증 与 국내 정식 A/S。', ko: 'KC 안전인증 및 국내 A/S 표기 확인.', en: 'Confirm KC mark and domestic warranty.' } },
-      { id: 'e3', cat: 'electronics', tier: 'premium', name: { zh: 'Dyson Supersonic 韩国行货版', ko: '다이슨 슈퍼소닉 국내정품 AS', en: 'Dyson Supersonic (Korea Official)' }, koQuery: '다이슨 슈퍼소닉 국내정품 AS', priceMin: 320000, priceMax: 499000, unit: { zh: '官方 2 年质保', ko: '공식 2년 보증', en: '2-yr official warranty' }, tags: ['electronics', 'gift', '드라이기', '吹风机'], platforms: ['danawa', 'naver', 'ssg'], trust: { zh: '警惕超低价 병행수입 (水货)，无韩国官方 A/S。', ko: '초저가 병행수입은 국내 공식 A/S 불가 여부 주의.', en: 'Avoid suspiciously cheap parallel imports lacking domestic A/S.' } },
-      { id: 'f1', cat: 'fashion', tier: 'value', name: { zh: 'Musinsa Standard 重磅基础款卫衣', ko: '무신사 스탠다드 헤비웨이트 맨투맨', en: 'Musinsa Standard Heavyweight Sweatshirt' }, koQuery: '무신사 스탠다드 헤비웨이트 맨투맨', priceMin: 29900, priceMax: 49900, unit: { zh: '尺码实拍评价精准', ko: '체형별 실착 후기 풍부', en: 'Rich size-fit buyer reviews' }, tags: ['fashion', '맨투맨', '卫衣', 'sweatshirt'], platforms: ['musinsa', '29cm'], trust: { zh: '按相同身高体重的买家评价选码最准。', ko: '비슷한 키/몸무게 후기로 사이즈 확인 권장.', en: 'Match your height/weight against buyer fit reviews.' } },
-      { id: 'f2', cat: 'fashion', tier: 'budget', name: { zh: 'SPAO / TopTen 基础款卫衣', ko: '스파오 맨투맨 베이직', en: 'SPAO / TopTen Basic Sweatshirt' }, koQuery: '스파오 맨투맨 베이직', priceMin: 19900, priceMax: 35900, unit: { zh: '换季常有特价', ko: '시즌오프 할인 폭 큼', en: 'Frequent seasonal discounts' }, tags: ['fashion', 'study', '맨투맨', '卫衣'], platforms: ['musinsa', 'coupang', 'ssg'], trust: { zh: '下单前核对肩宽衣长尺码表。', ko: '실측 사이즈표 확인 후 주문 권장.', en: 'Check garment width/length chart before ordering.' } },
-      { id: 'f3', cat: 'fashion', tier: 'premium', name: { zh: '韩国设计师品牌卫衣 (Mardi / Marithe)', ko: '마리떼 마뗑킴 맨투맨 공식', en: 'Designer Sweatshirt (Marithe / Mardi)' }, koQuery: '마리떼 맨투맨 공식', priceMin: 89000, priceMax: 159000, unit: { zh: '官方授权 · 送礼体面', ko: '공식 입점처 정품 보장', en: 'Official authorized retailers' }, tags: ['fashion', 'gift', '맨투맨', '卫衣'], platforms: ['29cm', 'musinsa', 'kream'], trust: { zh: '热门款假货多，仅选官方店或 KREAM 鉴定通道。', ko: '가품이 많아 공식몰 또는 KREAM 검수 거래 권장.', en: 'High counterfeit risk; use official malls or KREAM only.' } },
-      { id: 'h1', cat: 'fitness', tier: 'value', name: { zh: 'BSN Syntha-6 / 乳清蛋白粉', ko: '신타6 아이솔레이트 단백질 보충제', en: 'BSN Syntha-6 Isolate Protein' }, koQuery: '신타6 아이솔레이트 단백질 보충제', priceMin: 45000, priceMax: 79000, unit: { zh: '约 1,500~2,400 KRW/勺', ko: '약 1,500~2,400 KRW/스쿱', en: '~1,500-2,400 KRW/scoop' }, tags: ['fitness', 'health', '단백질', '蛋白粉', 'protein'], platforms: ['coupang', 'naver', 'gmarket'], trust: { zh: '按每克蛋白质成本对比，注意 PCCC 海关号。', ko: '단백질 g당 단가 비교, 직구 시 PCCC 필요.', en: 'Compare cost per gram of protein; PCCC required for Jikgu.' } },
-      { id: 'h2', cat: 'health', tier: 'value', name: { zh: '钟根堂 Lacto-Fit 金装乳酸菌/维C', ko: '종근당 락토핏 골드 유산균', en: 'Chong Kun Dang Lacto-Fit Gold Probiotics' }, koQuery: '종근당 락토핏 골드 유산균', priceMin: 12900, priceMax: 29900, unit: { zh: '约 200~450 KRW/条', ko: '약 200~450 KRW/포', en: '~200-450 KRW/stick' }, tags: ['health', '유산균', '维生素', '益生菌', 'vitamin'], platforms: ['coupang', 'naver', 'oliveyoung'], trust: { zh: '认准 건강기능식품 / 식약처 인증标志与保质期。', ko: '식약처 건강기능식품 마크와 유통기한 확인.', en: 'Verify MFDS health-functional food mark and expiry.' } },
+      { id: 'e2', cat: 'electronics', tier: 'budget', name: { zh: 'Shinil 折叠便携吹风机 (220V)', ko: '신일 헤어드라이기 접이식 220V', en: 'Shinil Foldable Hair Dryer (220V)' }, koQuery: '신일 헤어드라이기 접이식 220V', priceMin: 18000, priceMax: 35000, unit: { zh: '宿舍/租房轻便入门款', ko: '자취/기숙사 가성비 입문용', en: 'Compact dorm starter pick' }, tags: ['electronics', 'study', '드라이기', '吹风机', 'dryer'], platforms: ['coupang', 'daiso', 'gmarket'], trust: { zh: '确认标注 KC 인증 与 국내 정식 A/S。', ko: 'KC 안전인증 및 국내 A/S 표기 확인.', en: 'Confirm KC mark and domestic warranty.' } },
+      { id: 'e3', cat: 'electronics', tier: 'premium', name: { zh: 'Dyson Supersonic 韩国行货版', ko: '다이슨 슈퍼소닉 국내정품 AS', en: 'Dyson Supersonic (Korea Official)' }, koQuery: '다이슨 슈퍼소닉 국내정품 AS', priceMin: 320000, priceMax: 499000, unit: { zh: '官方 2 年质保', ko: '공식 2년 보증', en: '2-yr official warranty' }, tags: ['electronics', 'gift', '드라이기', '吹风机', 'dryer'], platforms: ['danawa', 'naver', 'ssg'], trust: { zh: '警惕超低价 병행수입 (水货)，无韩国官方 A/S。', ko: '초저가 병행수입은 국내 공식 A/S 불가 여부 주의.', en: 'Avoid suspiciously cheap parallel imports lacking domestic A/S.' } },
+      { id: 'e4', cat: 'electronics', tier: 'offline', name: { zh: 'Lotte Hi-Mart / 电子门店当日自提小家电', ko: '하이마트 드라이기 오늘수령', en: 'Hi-Mart / Electronics Store Same-Day Pickup' }, koQuery: '하이마트 드라이기 KC인증', priceMin: 25000, priceMax: 120000, unit: { zh: '门店现场验电 · 即买即走', ko: '매장 현장 확인 후 즉시 수령', en: 'Check in store & take home' }, tags: ['electronics', '드라이기', '吹风机', '家电', '充电器'], platforms: ['lotteon', 'ssg', 'danawa'], trust: { zh: '急用可直接到 하이마트 门店自提，保留电子发票保修。', ko: '급할 땐 하이마트 매장 픽업, 영수증 보관 필수.', en: 'Same-day pickup at Hi-Mart; keep receipt for warranty.' } },
+      { id: 'e5', cat: 'electronics', tier: 'value', name: { zh: 'Anker / Baseus 65W GaN 快充头 (KC)', ko: '앤커 65W GaN 충전기 KC인증', en: 'Anker 65W GaN Charger (220V KC)' }, koQuery: '앤커 65W GaN 충전기 KC인증', priceMin: 29000, priceMax: 49000, unit: { zh: '手机/笔记本通用 · 220V', ko: '폰/노트북 겸용 · KC인증', en: 'Phone/laptop · KC certified' }, tags: ['electronics', '充电器', '충전기', 'charger'], platforms: ['coupang', 'naver', 'danawa'], trust: { zh: '带电配件务必确认韩国 KC 认证及双圆脚插头。', ko: '충전기는 KC 안전인증 및 국내용 플러그 확인.', en: 'Verify KC safety mark and Type C/F plug.' } },
+      { id: 'e6', cat: 'electronics', tier: 'budget', name: { zh: '二手 iPhone / AirPods (安全支付核验)', ko: '아이폰 중고 안전결제 미개봉', en: 'Used iPhone / AirPods (Escrow Checked)' }, koQuery: '아이폰 중고 안전결제', priceMin: 180000, priceMax: 850000, unit: { zh: '必须走 안전결제 担保', ko: '안전결제 필수 · 배터리/IMEI 확인', en: 'Escrow required · verify IMEI' }, tags: ['electronics', 'iphone', '手机', '耳机', '二手', 'used'], platforms: ['bunjang', 'joonggonara', 'danggeun'], trust: { zh: '务必检查电池效率、iCloud 解锁与非原厂配件提示。', ko: '배터리 성능, iCloud 해제, 알 수 없는 부품 여부 확인.', en: 'Check battery health, iCloud unlock, and non-genuine part alerts.' } },
+
+      // === FASHION (all 4 tiers) ===
+      { id: 'f1', cat: 'fashion', tier: 'value', name: { zh: 'Musinsa Standard 重磅基础款卫衣', ko: '무신사 스탠다드 헤비웨이트 맨투맨', en: 'Musinsa Standard Heavyweight Sweatshirt' }, koQuery: '무신사 스탠다드 헤비웨이트 맨투맨', priceMin: 29900, priceMax: 49900, unit: { zh: '尺码实拍评价精准', ko: '체형별 실착 후기 풍부', en: 'Rich size-fit buyer reviews' }, tags: ['fashion', '맨투맨', '卫衣', 'sweatshirt', '穿搭'], platforms: ['musinsa', '29cm'], trust: { zh: '按相同身高体重的买家评价选码最准。', ko: '비슷한 키/몸무게 후기로 사이즈 확인 권장.', en: 'Match your height/weight against buyer fit reviews.' } },
+      { id: 'f2', cat: 'fashion', tier: 'budget', name: { zh: 'SPAO / TopTen 基础款卫衣', ko: '스파오 맨투맨 베이직', en: 'SPAO / TopTen Basic Sweatshirt' }, koQuery: '스파오 맨투맨 베이직', priceMin: 19900, priceMax: 35900, unit: { zh: '换季常有特价', ko: '시즌오프 할인 폭 큼', en: 'Frequent seasonal discounts' }, tags: ['fashion', 'study', '맨투맨', '卫衣', 'sweatshirt'], platforms: ['musinsa', 'coupang', 'ssg'], trust: { zh: '下单前核对肩宽衣长尺码表。', ko: '실측 사이즈표 확인 후 주문 권장.', en: 'Check garment width/length chart before ordering.' } },
+      { id: 'f3', cat: 'fashion', tier: 'premium', name: { zh: '韩国设计师品牌卫衣 (Mardi / Marithe)', ko: '마리떼 마뗑킴 맨투맨 공식', en: 'Designer Sweatshirt (Marithe / Mardi)' }, koQuery: '마리떼 맨투맨 공식', priceMin: 89000, priceMax: 159000, unit: { zh: '官方授权 · 送礼体面', ko: '공식 입점처 정품 보장', en: 'Official authorized retailers' }, tags: ['fashion', 'gift', '맨투맨', '卫衣', 'sweatshirt'], platforms: ['29cm', 'musinsa', 'kream'], trust: { zh: '热门款假货多，仅选官方店或 KREAM 鉴定通道。', ko: '가품이 많아 공식몰 또는 KREAM 검수 거래 권장.', en: 'High counterfeit risk; use official malls or KREAM only.' } },
+      { id: 'f4', cat: 'fashion', tier: 'offline', name: { zh: 'Musinsa Standard / SPAO 线下门店试穿', ko: '무신사 스탠다드 오프라인 매장', en: 'Musinsa Standard / SPAO In-Store Try-On' }, koQuery: '무신사 스탠다드 매장 픽업', priceMin: 19900, priceMax: 69900, unit: { zh: '现场试版型 · 免退换运费', ko: '매장 직접 시착 · 반품비 절약', en: 'Try fit in person, no return fee' }, tags: ['fashion', '卫衣', '맨투맨', '裤', '外套'], platforms: ['musinsa', 'ssg'], trust: { zh: '大邱/首尔/釜山等主要商圈有实体店，码数不准先试再买。', ko: '주요 상권 매장 시착 후 구매 시 실패 확률 최소화.', en: 'Try on in store to avoid sizing returns.' } },
+      { id: 'f5', cat: 'fashion', tier: 'value', name: { zh: 'Carhartt WIP / 工装阔腿裤', ko: '칼하트 카고팬츠 정품', en: 'Carhartt WIP Cargo Pants' }, koQuery: '칼하트 카고팬츠 정품', priceMin: 119000, priceMax: 198000, unit: { zh: '街头穿搭经典耐穿', ko: '스트릿 코디 정석 아이템', en: 'Classic streetwear staple' }, tags: ['fashion', '裤', '工装', 'hiphop', 'cargo', '카고'], platforms: ['musinsa', 'kream', '29cm'], trust: { zh: '认准 WORKSOUT 官方代理或 KREAM 鉴定。', ko: '공식 수입처 또는 KREAM 정품 검수 확인.', en: 'Verify official distributor or KREAM authentication.' } },
+      { id: 'f6', cat: 'fashion', tier: 'value', name: { zh: 'New Balance / Salomon 热门复古跑鞋', ko: '뉴발란스 1906 530 정품', en: 'New Balance 530 / 1906R' }, koQuery: '뉴발란스 530 정품', priceMin: 109000, priceMax: 199000, unit: { zh: '日常通勤百搭', ko: '데일리 착화감 우수', en: 'Comfortable daily sneaker' }, tags: ['fashion', '鞋', '球鞋', '운동화', '스니커즈', 'sneaker'], platforms: ['kream', 'musinsa', 'naver'], trust: { zh: '热门尺码假货多，优先官网或 KREAM。', ko: '인기 사이즈 가품 주의, 공식몰/KREAM 권장.', en: 'Watch fakes on popular sizes; use official/KREAM.' } },
+
+      // === HEALTH (all 4 tiers + vitamins & probiotics!) ===
+      { id: 'h1', cat: 'health', tier: 'value', name: { zh: '钟根堂 Lacto-Fit 金装乳酸菌 (益生菌)', ko: '종근당 락토핏 골드 유산균', en: 'Chong Kun Dang Lacto-Fit Gold Probiotics' }, koQuery: '종근당 락토핏 골드 유산균', priceMin: 12900, priceMax: 29900, unit: { zh: '约 200~450 KRW/条', ko: '약 200~450 KRW/포', en: '~200-450 KRW/stick' }, tags: ['health', '유산균', '益生菌', 'probiotics', '肠胃', '保健品'], platforms: ['coupang', 'naver', 'oliveyoung'], trust: { zh: '认准 건강기능식품 / 식약처 인증标志与保质期。', ko: '식약처 건강기능식품 마크와 유통기한 확인.', en: 'Verify MFDS health-functional food mark and expiry.' } },
+      { id: 'h2', cat: 'health', tier: 'budget', name: { zh: '高丽银丹 维生素C 1000 (120~300片)', ko: '고려은단 비타민C 1000', en: 'Korea Eundan Vitamin C 1000' }, koQuery: '고려은단 비타민C 1000', priceMin: 9900, priceMax: 22900, unit: { zh: '约 70~100 KRW/片', ko: '약 70~100 KRW/정', en: '~70-100 KRW/tablet' }, tags: ['health', '비타민', '维生素', '维C', 'vitamin', '保健品'], platforms: ['coupang', 'naver', 'daiso'], trust: { zh: '韩国国民平价维C，买大盒铁罐装单价更省。', ko: '국민 가성비 비타민C, 대용량 단가 유리.', en: 'Korea staple Vitamin C; larger tins save per tablet.' } },
+      { id: 'h3', cat: 'health', tier: 'value', name: { zh: 'Alive! 每日综合维生素 (男女款)', ko: '얼라이브 원스데일리 멀티비타민', en: 'Alive! Once Daily Multivitamin' }, koQuery: '얼라이브 원스데일리 멀티비타민', priceMin: 21000, priceMax: 36000, unit: { zh: '约 350~600 KRW/粒', ko: '약 350~600 KRW/정', en: '~350-600 KRW/tablet' }, tags: ['health', '비타민', '维生素', '综合维生素', 'multivitamin', 'vitamin'], platforms: ['coupang', 'naver', 'oliveyoung'], trust: { zh: '区分韩国正行(식약처)与海外直购(需PCCC海关号)。', ko: '국내 정식수입(식약처)과 해외직구(PCCC 필요) 구분.', en: 'Check domestic MFDS vs overseas direct (PCCC required).' } },
+      { id: 'h4', cat: 'health', tier: 'premium', name: { zh: 'Orthomol / 正官庄 红参精 Everytime', ko: '오쏘몰 이뮨 멀티비타민 올리브영', en: 'Orthomol Immun / JungKwanJang Everytime' }, koQuery: '오쏘몰 이뮨 멀티비타민 정품', priceMin: 69000, priceMax: 129000, unit: { zh: '礼盒/浓缩液 · 送礼高端', ko: '액상+정제 프리미엄 · 선물용', en: 'Liquid+tablet flagship · gift' }, tags: ['health', 'gift', '비타민', '维生素', '红参', '홍삼', 'vitamin'], platforms: ['oliveyoung', 'naver', 'ssg'], trust: { zh: '认准韩国官方进口标签，警惕低价无售后水货。', ko: '국내 공식 수입 정품 마크 확인, 병행수입 주의.', en: 'Verify official Korea import label.' } },
+      { id: 'h5', cat: 'health', tier: 'premium', name: { zh: 'Denps 丹麦益生菌故事 (冷藏/常温)', ko: '덴프스 덴마크 유산균이야기', en: 'Denps Denmark Probiotics Story' }, koQuery: '덴프스 덴마크 유산균이야기', priceMin: 39000, priceMax: 78000, unit: { zh: '约 650~1,300 KRW/粒', ko: '약 650~1,300 KRW/캡슐', en: '~650-1,300 KRW/capsule' }, tags: ['health', '유산균', '益生菌', 'probiotics'], platforms: ['naver', 'coupang', 'ssg'], trust: { zh: '高口碑高端益生菌，认准官方品牌店防篡改效期。', ko: '브랜드스토어 공식몰 구매로 유통기한 보장.', en: 'Buy from official brand store for verified shelf life.' } },
+      { id: 'h6', cat: 'health', tier: 'offline', name: { zh: 'Olive Young / 附近药局 (약국) 维生素与益生菌', ko: '올리브영 유산균 비타민 오늘드림', en: 'Olive Young / Pharmacy Vitamin & Probiotics' }, koQuery: '올리브영 락토핏 비타민', priceMin: 5000, priceMax: 35000, unit: { zh: '当天 3 小时送达或药局现买', ko: '오늘드림 당일 배송/약국 즉시 구매', en: 'Same-day pickup at Olive Young/pharmacy' }, tags: ['health', '비타민', '维生素', '유산균', '益生菌', 'vitamin', 'probiotics'], platforms: ['oliveyoung', 'daiso'], trust: { zh: '急需补给时去 Olive Young 或小区药局(약국)，可当面看保质期。', ko: '급할 땐 올리브영/약국에서 유통기한 직접 확인 후 구매.', en: 'Check expiry directly on shelf at Olive Young or local pharmacy.' } },
+      { id: 'h7', cat: 'health', tier: 'budget', name: { zh: 'Daiso / Coupang 自营 PB 维生素与叶黄素', ko: '쿠팡 곰곰 종근당 비타민D 유산균', en: 'Coupang PB / Daiso Everyday Vitamins' }, koQuery: '다이소 비타민 유산균', priceMin: 3000, priceMax: 12000, unit: { zh: '小包装试错成本极低', ko: '소포장 입문용 최저가', en: 'Low-cost starter pack' }, tags: ['health', '비타민', '维生素', '유산균', '益生菌', 'daiso'], platforms: ['daiso', 'coupang'], trust: { zh: '确认背面 식약처 / 건강기능식품 标志及每日摄入量。', ko: '건강기능식품 인증 마크와 1일 섭취량 확인.', en: 'Verify MFDS functional-food label and dosage.' } },
+
+      // === FITNESS (all 4 tiers) ===
+      { id: 'ft1', cat: 'fitness', tier: 'value', name: { zh: 'BSN Syntha-6 / 乳清蛋白粉', ko: '신타6 아이솔레이트 단백질 보충제', en: 'BSN Syntha-6 Isolate Protein' }, koQuery: '신타6 아이솔레이트 단백질 보충제', priceMin: 45000, priceMax: 79000, unit: { zh: '约 1,500~2,400 KRW/勺', ko: '약 1,500~2,400 KRW/스쿱', en: '~1,500-2,400 KRW/scoop' }, tags: ['fitness', 'health', '단백질', '蛋白粉', 'protein'], platforms: ['coupang', 'naver', 'gmarket'], trust: { zh: '按每克蛋白质成本对比，海外直购注意 PCCC 海关号。', ko: '단백질 g당 단가 비교, 직구 시 PCCC 필요.', en: 'Compare cost per gram of protein; PCCC required for Jikgu.' } },
+      { id: 'ft2', cat: 'fitness', tier: 'budget', name: { zh: 'MyProtein / 散装浓缩乳清蛋白', ko: '마이프로틴 임팩트 웨이 프로틴', en: 'MyProtein Impact Whey Protein' }, koQuery: '마이프로틴 임팩트 웨이 프로틴', priceMin: 28000, priceMax: 52000, unit: { zh: '大促时约 900~1,300 KRW/勺', ko: '할인 시 약 900~1,300 KRW/스쿱', en: '~900-1,300 KRW/scoop on sale' }, tags: ['fitness', '단백질', '蛋白粉', 'protein'], platforms: ['coupang', 'naver', 'gmarket'], trust: { zh: '留意是否免税(直购 150 美元内)及保质期。', ko: '해외직구 면세 한도 및 유통기한 확인.', en: 'Check duty-free threshold and expiry date.' } },
+      { id: 'ft3', cat: 'fitness', tier: 'premium', name: { zh: 'ON 金标乳清蛋白 (Gold Standard)', ko: '옵티멈뉴트리션 골드스탠다드 웨이', en: 'ON Gold Standard 100% Whey' }, koQuery: '옵티멈뉴트리션 골드스탠다드 웨이', priceMin: 69000, priceMax: 109000, unit: { zh: '高纯度全球畅销标杆', ko: '높은 순도의 글로벌 베스트셀러', en: 'Global flagship whey benchmark' }, tags: ['fitness', '단백질', '蛋白粉', 'protein'], platforms: ['coupang', 'naver', 'ssg'], trust: { zh: '认准官网防伪封口与官方代理商发货。', ko: '정품 씰 및 공식 수입처 출고 여부 확인.', en: 'Verify tamper seal and official distributor.' } },
+      { id: 'ft4', cat: 'fitness', tier: 'offline', name: { zh: '便利店 / Olive Young 即饮蛋白饮 (The Protein)', ko: '올리브영 편의점 단백질 음료', en: 'Convenience Store / Olive Young RTD Protein' }, koQuery: '더단백 셀렉스 편의점', priceMin: 2500, priceMax: 4500, unit: { zh: '单瓶 20g 蛋白 · 随买随喝', ko: '1병 20g 단백질 · 즉시 음용', en: '20g protein RTD · grab & go' }, tags: ['fitness', '단백질', '蛋白', 'protein'], platforms: ['oliveyoung', 'coupang'], trust: { zh: 'CU/GS25 常有 2+1 活动，急补蛋白最方便。', ko: 'CU/GS25 2+1 행사 활용 시 경제적.', en: 'Look for 2+1 promos at CU/GS25.' } },
+
+      // === LIVING / GROCERY / COFFEE (all 4 tiers) ===
       { id: 'l1', cat: 'living', tier: 'budget', name: { zh: 'Daiso 租房收纳箱 / 除湿盒组合', ko: '다이소 수납함 정리함', en: 'Daiso Storage Box / Dorm Organizer' }, koQuery: '다이소 수납함 정리함', priceMin: 2000, priceMax: 15000, unit: { zh: '单件 1,000~5,000 KRW', ko: '개당 1,000~5,000 KRW', en: '1,000-5,000 KRW each' }, tags: ['living', 'study', '수납함', '收纳', 'storage'], platforms: ['daiso', 'coupang'], trust: { zh: '小件收纳去 Daiso 最省钱。', ko: '소형 수납/정리용품은 다이소 가성비 최고.', en: 'Unbeatable value for small dorm organizers.' } },
-      { id: 'l2', cat: 'living', tier: 'value', name: { zh: 'Hanssem / Comet 免打孔收纳架', ko: '한샘 코멧 수납 선반', en: 'Hanssem / Comet Shelving Unit' }, koQuery: '한샘 코멧 수납 선반', priceMin: 22000, priceMax: 58000, unit: { zh: '火箭次日达 · 承重稳', ko: '로켓배송 · 튼튼한 하중 지지', en: 'Rocket delivery · sturdy' }, tags: ['living', '수납', '收纳', 'storage'], platforms: ['coupang', 'naver', '29cm'], trust: { zh: '核对尺寸，大件留意退货运费。', ko: '공간 치수 확인, 대형 가구는 반품비 유의.', en: 'Check room dimensions and heavy-item return fees.' } }
+      { id: 'l2', cat: 'living', tier: 'value', name: { zh: 'Hanssem / Comet 免打孔收纳架', ko: '한샘 코멧 수납 선반', en: 'Hanssem / Comet Shelving Unit' }, koQuery: '한샘 코멧 수납 선반', priceMin: 22000, priceMax: 58000, unit: { zh: '火箭次日达 · 承重稳', ko: '로켓배송 · 튼튼한 하중 지지', en: 'Rocket delivery · sturdy' }, tags: ['living', '수납', '收纳', 'storage'], platforms: ['coupang', 'naver', '29cm'], trust: { zh: '核对尺寸，大件留意退货运费。', ko: '공간 치수 확인, 대형 가구는 반품비 유의.', en: 'Check room dimensions and heavy-item return fees.' } },
+      { id: 'l3', cat: 'living', tier: 'value', name: { zh: 'Kanu 孔刘黑咖啡 迷你美式 (100~150条)', ko: '카누 미니 아메리카노 100T', en: 'Kanu Mini Americano Black Coffee (100T)' }, koQuery: '카누 미니 아메리카노 100T', priceMin: 18900, priceMax: 29900, unit: { zh: '约 190~290 KRW/杯', ko: '약 190~290 KRW/잔', en: '~190-290 KRW/cup' }, tags: ['living', 'food', '커피', '咖啡', 'coffee', '黑咖啡', '美式'], platforms: ['coupang', 'naver', 'ssg'], trust: { zh: '认准大盒 100T/150T 로켓배송，核对生产/保质期。', ko: '대용량 100T/150T 로켓배송 및 유통기한 확인.', en: 'Buy 100T/150T bulk box via Rocket and check expiry.' } },
+      { id: 'l4', cat: 'living', tier: 'budget', name: { zh: 'Maxim 摩卡金装 速溶咖啡 (100~200条)', ko: '맥심 모카골드 커피믹스 100T', en: 'Maxim Mocha Gold Coffee Mix (100T)' }, koQuery: '맥심 모카골드 커피믹스 100T', priceMin: 13900, priceMax: 26900, unit: { zh: '约 140~210 KRW/条', ko: '약 140~210 KRW/포', en: '~140-210 KRW/stick' }, tags: ['living', 'food', '커피', '咖啡', 'coffee', '速溶'], platforms: ['coupang', 'gmarket', 'daiso'], trust: { zh: '韩国国民性价比咖啡，留意含糖量与保质期。', ko: '국민 가성비 커피믹스, 당 함량과 유통기한 확인.', en: 'Classic budget Korean mix; check sugar content & expiry.' } },
+      { id: 'l5', cat: 'living', tier: 'premium', name: { zh: '星巴克 / Illy 挂耳 & 胶囊咖啡豆', ko: '스타벅스 일리 원두 캡슐커피', en: 'Starbucks / Illy Whole Bean & Capsules' }, koQuery: '스타벅스 일리 원두 커피', priceMin: 24000, priceMax: 45000, unit: { zh: '约 450~700 KRW/杯', ko: '약 450~700 KRW/잔', en: '~450-700 KRW/cup' }, tags: ['living', 'food', '커피', '咖啡', 'coffee', '咖啡豆', '挂耳', '胶囊'], platforms: ['kurly', 'coupang', 'ssg'], trust: { zh: '认准原封新鲜烘焙日期(로스팅/유통기한)，避开临期尾货。', ko: '제조/로스팅 날짜가 최근인 공식 판매처 선택.', en: 'Check recent roast/expiry date from official sellers.' } },
+      { id: 'l6', cat: 'living', tier: 'offline', name: { zh: 'Emart / 便利店 / Mega Coffee 线下即购', ko: '이마트 카누 커피 1+1 편의점', en: 'Emart / Convenience Store Instant Coffee' }, koQuery: '이마트 커피 믹스 행사', priceMin: 2000, priceMax: 18000, unit: { zh: 'CU/GS25 常见 1+1 · 即买即喝', ko: '편의점 1+1 행사/매장 즉시 구매', en: '1+1 promos at CU/GS25/Emart' }, tags: ['living', 'food', '커피', '咖啡', 'coffee'], platforms: ['ssg', 'daiso'], trust: { zh: '超市大促周经常特价，急用直接下楼便利店买 1+1。', ko: '급할 땐 편의점 1+1 또는 이마트 행사 활용.', en: 'Grab 1+1 deals at nearby convenience stores or Emart.' } }
     ];
 
     const CS_TEXTS = [
@@ -1235,6 +1342,7 @@
       document.querySelectorAll('.tier-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.tierFilter = btn.dataset.tier;
+          state.recLimit = 8;
           renderTierFilters();
           renderResults();
         });
@@ -1268,38 +1376,154 @@
       };
     }
 
-    function computeRecommendations(p) {
-      const q = p.query.toLowerCase();
-      let scored = CATALOG.map(item => {
-        let score = 0;
-        if (p.category !== 'all' && item.cat === p.category) score += 40;
-        if (q) {
-          if (item.koQuery.toLowerCase().includes(q) || item.name.zh.toLowerCase().includes(q) || item.name.ko.toLowerCase().includes(q) || item.name.en.toLowerCase().includes(q)) score += 60;
-          if (item.tags.some(t => q.includes(t.toLowerCase()) || t.toLowerCase().includes(q))) score += 35;
+    const QUERY_SYNONYMS = {
+      '维生素': ['비타민', 'vitamin', 'multivitamin', '维c'],
+      '维c': ['비타민c', 'vitamin c', '维生素'],
+      '益生菌': ['유산균', 'probiotics', '乳酸菌'],
+      '乳酸菌': ['유산균', '益生菌', 'probiotics'],
+      '咖啡': ['커피', 'coffee', '美式', '黑咖啡', '速溶', '咖啡豆', '挂耳', '胶囊'],
+      '蛋白粉': ['단백질', 'protein', '乳清'],
+      '蛋白': ['단백질', 'protein'],
+      '防晒': ['선크림', 'sunscreen'],
+      '面霜': ['크림', 'cream'],
+      '精华': ['세럼', 'serum'],
+      '面膜': ['마스크팩', 'mask'],
+      '吹风机': ['드라이기', 'dryer'],
+      '充电器': ['충전기', 'charger'],
+      '耳机': ['이어폰', 'airpods', '耳机'],
+      '手机': ['아이폰', 'iphone'],
+      '卫衣': ['맨투맨', 'sweatshirt'],
+      '裤': ['팬츠', 'cargo', '카고'],
+      '鞋': ['운동화', '스니커즈', 'sneaker', '球鞋'],
+      '收纳': ['수납', 'storage'],
+      '红参': ['홍삼', '正官庄'],
+      '비타민': ['维生素', 'vitamin'],
+      '유산균': ['益生菌', 'probiotics'],
+      '커피': ['咖啡', 'coffee'],
+      '선크림': ['防晒', 'sunscreen'],
+      '드라이기': ['吹风机', 'dryer'],
+      '맨투맨': ['卫衣', 'sweatshirt'],
+      '단백질': ['蛋白粉', 'protein'],
+      '수납': ['收纳', 'storage'],
+      'vitamin': ['维生素', '비타민'],
+      'probiotic': ['益生菌', '유산균'],
+      'coffee': ['咖啡', '커피']
+    };
+
+    function expandQueryTokens(raw) {
+      const q = (raw || '').toLowerCase().trim();
+      if (!q) return [];
+      const baseParts = q.split(/[\s,，、/|+]+|还有|以及|和|与|跟|and/gi).map(s => s.trim()).filter(Boolean);
+      const tokens = new Set(baseParts);
+      Object.keys(QUERY_SYNONYMS).forEach(k => {
+        if (q.includes(k.toLowerCase())) {
+          tokens.add(k.toLowerCase());
+          QUERY_SYNONYMS[k].forEach(syn => tokens.add(syn.toLowerCase()));
         }
-        if (item.priceMin <= p.budget) score += 15; else score -= 30;
-        if (p.priority === item.tier) score += 16;
-        if (p.auth === 'tourist' && item.tier === 'offline') score += 20;
-        return { ...item, score };
       });
-      scored.sort((a, b) => b.score - a.score);
-      let picks = scored.filter(x => x.score >= 20).slice(0, 6);
-      if (picks.length === 0) picks = scored.slice(0, 4);
-      const safeQ = escapeHtml(p.query);
-      if (p.query && !picks.some(x => x.koQuery.toLowerCase().includes(q) || x.name.zh.toLowerCase().includes(q) || x.name.ko.toLowerCase().includes(q) || x.name.en.toLowerCase().includes(q))) {
-        const dyn = {
-          id: 'dyn-value', cat: p.category, tier: 'value',
-          name: { zh: `${safeQ} · 跨平台高性价比检索`, ko: `${safeQ} · 전 플랫폼 가성비 비교`, en: `${safeQ} · Cross-platform Value Search` },
-          koQuery: `${p.query} 정품 가성비`,
-          priceMin: Math.min(Math.round(p.budget * 0.4), 35000),
-          priceMax: Math.min(p.budget, 150000),
-          unit: { zh: '请点击直达核验实时单价', ko: '바로가기에서 실시간 단가 확인', en: 'Verify live unit price via direct links' },
-          platforms: p.auth === 'foreign_card' ? ['gmarket', 'oliveyoung', 'coupang', 'naver'] : ['coupang', 'naver', 'danawa', 'oliveyoung'],
-          trust: { zh: '优先选 로켓배송 / 브랜드스토어，警惕异常低价。', ko: '로켓배송/공식스토어 우선, 비정상 저가 주의.', en: 'Prefer Rocket / official brand stores; avoid abnormally low prices.' }
-        };
-        picks = [dyn, ...picks].slice(0, 6);
+      baseParts.forEach(part => {
+        Object.keys(QUERY_SYNONYMS).forEach(k => {
+          if (part.includes(k.toLowerCase())) {
+            QUERY_SYNONYMS[k].forEach(syn => tokens.add(syn.toLowerCase()));
+          }
+        });
+      });
+      return [...tokens].filter(t => t.length >= 2 || /[가-힣]/.test(t));
+    }
+
+    function computeRecommendations(p) {
+      const q = (p.query || '').toLowerCase().trim();
+      const tokens = expandQueryTokens(q);
+      const hasQuery = tokens.length > 0;
+      const tierList = ['value', 'budget', 'premium', 'offline'];
+
+      const scored = CATALOG.map(item => {
+        const hay = [
+          item.koQuery, item.name.zh, item.name.ko, item.name.en,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+
+        const catMatch = (p.category !== 'all' && item.cat === p.category);
+        let kwScore = 0;
+        if (hasQuery) {
+          if (q && (item.name.zh.toLowerCase().includes(q) || item.name.ko.toLowerCase().includes(q) || item.koQuery.toLowerCase().includes(q))) {
+            kwScore += 70;
+          }
+          let hitCount = 0;
+          tokens.forEach(t => { if (hay.includes(t)) hitCount += 1; });
+          if (hitCount > 0) kwScore += Math.min(60, hitCount * 24);
+        }
+
+        // Strict relevance gate: never pull unrelated categories just because price <= budget or priority matches
+        let relevant = false;
+        if (hasQuery && p.category !== 'all') {
+          relevant = (kwScore > 0) || catMatch;
+        } else if (hasQuery) {
+          relevant = (kwScore > 0);
+        } else if (p.category !== 'all') {
+          relevant = catMatch;
+        } else {
+          relevant = true;
+        }
+        if (!relevant) return null;
+
+        let score = kwScore + (catMatch ? 30 : 0);
+        if (item.priceMin <= p.budget) score += 12; else score -= 22;
+        if (p.priority === item.tier) score += 10;
+        if (p.auth === 'tourist' && item.tier === 'offline') score += 14;
+        return { ...item, score, kwScore, catMatch };
+      }).filter(Boolean);
+
+      scored.sort((a, b) => (b.score - a.score) || a.id.localeCompare(b.id));
+
+      // Rotation when user clicks "换一批"
+      let pool = scored;
+      if (state.recSeed > 0 && pool.length > 1) {
+        const shift = state.recSeed % pool.length;
+        pool = pool.slice(shift).concat(pool.slice(0, shift));
       }
-      return picks;
+
+      // Guarantee every tier tab has relevant items (synthesize C-grade cross-platform search cards for any missing tier)
+      const safeLabel = p.query ? escapeHtml(p.query) : (document.getElementById('categorySelect').selectedOptions?.[0]?.text?.split('(')[0]?.trim() || '韩国好物');
+      const rawKw = (p.query || safeLabel).trim();
+      const tierNames = tr('dynTierName') || T.zh.dynTierName;
+      const tierUnits = tr('dynTierUnit') || T.zh.dynTierUnit;
+      const tierTrusts = tr('dynTierTrust') || T.zh.dynTierTrust;
+      const tierConfig = {
+        value: { kwSuffix: ' 정품 가성비', pMin: Math.min(Math.round(p.budget * 0.3), 25000), pMax: Math.min(p.budget, 90000), pf: p.auth === 'foreign_card' ? ['gmarket', 'oliveyoung', 'coupang', 'naver'] : ['coupang', 'naver', 'danawa', 'oliveyoung'] },
+        budget: { kwSuffix: ' 저가 입문 대용량', pMin: Math.min(Math.round(p.budget * 0.12), 9000), pMax: Math.min(Math.round(p.budget * 0.45), 35000), pf: ['daiso', 'coupang', 'gmarket', 'naver'] },
+        premium: { kwSuffix: ' 공식몰 프리미엄 정품', pMin: Math.min(Math.round(p.budget * 0.55), 49000), pMax: Math.min(p.budget, 199000), pf: ['oliveyoung', 'naver', 'ssg', '29cm'] },
+        offline: { kwSuffix: ' 오늘드림 이마트 약국', pMin: 3000, pMax: Math.min(Math.round(p.budget * 0.5), 39000), pf: ['oliveyoung', 'daiso', 'ssg'] }
+      };
+
+      const synthCards = [];
+      tierList.forEach(tier => {
+        const hasInTier = pool.some(x => x.tier === tier);
+        if (!hasInTier || (hasQuery && !pool.some(x => x.tier === tier && x.kwScore > 0))) {
+          const cfg = tierConfig[tier];
+          synthCards.push({
+            id: `dyn-${tier}`,
+            cat: p.category,
+            tier,
+            isDyn: true,
+            name: {
+              zh: tierNames[tier].replace('{q}', safeLabel),
+              ko: tierNames[tier].replace('{q}', safeLabel),
+              en: tierNames[tier].replace('{q}', safeLabel)
+            },
+            koQuery: `${rawKw}${cfg.kwSuffix}`,
+            priceMin: Math.max(1000, cfg.pMin),
+            priceMax: Math.max(5000, cfg.pMax),
+            unit: { zh: tierUnits[tier], ko: tierUnits[tier], en: tierUnits[tier] },
+            platforms: cfg.pf,
+            trust: { zh: tierTrusts[tier], ko: tierTrusts[tier], en: tierTrusts[tier] }
+          });
+        }
+      });
+
+      return hasQuery && !pool.some(x => x.kwScore >= 40)
+        ? [...synthCards, ...pool]
+        : [...pool, ...synthCards];
     }
 
     function generatePromptText(p, items) {
@@ -1331,8 +1555,32 @@
         `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-medium">${escapeHtml(c)}</span>`
       ).join('');
 
-      const filtered = state.tierFilter === 'all' ? allMatches : allMatches.filter(i => i.tier === state.tierFilter);
-      document.getElementById('resultCountText').textContent = tr('matchedCount', { n: filtered.length });
+      const tierCounts = { all: allMatches.length, value: 0, budget: 0, premium: 0, offline: 0 };
+      allMatches.forEach(i => { if (tierCounts[i.tier] !== undefined) tierCounts[i.tier] += 1; });
+      const tLabels = tr('tierLabels');
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        const key = btn.dataset.tier;
+        if (tLabels[key] !== undefined && tierCounts[key] !== undefined) {
+          btn.textContent = `${tLabels[key]} (${tierCounts[key]})`;
+        }
+      });
+
+      const fullFiltered = state.tierFilter === 'all' ? allMatches : allMatches.filter(i => i.tier === state.tierFilter);
+      const filtered = fullFiltered.slice(0, state.recLimit);
+      const remaining = fullFiltered.length - filtered.length;
+      document.getElementById('resultCountText').textContent = remaining > 0
+        ? tr('showingCount', { shown: filtered.length, total: fullFiltered.length })
+        : tr('matchedCount', { n: fullFiltered.length });
+
+      const loadMoreBtn = document.getElementById('loadMoreRecBtn');
+      if (loadMoreBtn) {
+        if (remaining > 0) {
+          loadMoreBtn.classList.remove('hidden');
+          loadMoreBtn.textContent = tr('btnLoadMore', { n: remaining });
+        } else {
+          loadMoreBtn.classList.add('hidden');
+        }
+      }
 
       const tbody = document.getElementById('comparisonTableBody');
       if (filtered.length === 0) {
@@ -1720,6 +1968,16 @@
 
       document.getElementById('saveAgentCfgBtn').addEventListener('click', saveAgentCfg);
       document.getElementById('liveApiFetchBtn').addEventListener('click', fetchLiveFromBackend);
+      document.getElementById('refreshRecBtn').addEventListener('click', () => {
+        state.recSeed += 2;
+        state.recLimit = 8;
+        renderResults();
+        showToast(tr('toastRefreshed'));
+      });
+      document.getElementById('loadMoreRecBtn').addEventListener('click', () => {
+        state.recLimit += 6;
+        renderResults();
+      });
       document.getElementById('copyConfiguredShareUrlBtn').addEventListener('click', () => copyText(buildShareableUrl(), tr('toastCopiedShare')));
       document.getElementById('portalQuickKeyword').addEventListener('input', renderPortals);
       document.querySelectorAll('.calc-input').forEach(inp => inp.addEventListener('input', updateCalc));
