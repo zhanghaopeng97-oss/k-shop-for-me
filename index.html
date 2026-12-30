@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Shop for Me · 한국 스마트 쇼핑 비교 워크벤치</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Noto Sans SC', 'Noto Sans KR', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    html, body { overflow-x: hidden; }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tag-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .dark .tag-btn.active {
+      background-color: #6366f1;
+      color: #ffffff;
+      border-color: #6366f1;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">K↗</span>
+        <div class="leading-tight">
+          <div class="font-bold text-base tracking-tight">K-Shop for Me</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block" data-i18n="brandSub"></div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#wizard" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="navWizard"></a>
+        <a href="#portals" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="navPortals"></a>
+        <a href="#tools" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="navTools"></a>
+        <a href="#setup" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="navSetup"></a>
+        <a href="#faq" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="navFaq"></a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <select id="siteLangSelect" aria-label="Language"
+          class="text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <option value="ko" selected>한국어</option>
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
+
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <button id="openShareBtn" type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btnShare"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- Hero -->
+    <section class="pt-10 sm:pt-14 pb-8 text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-4">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span data-i18n="heroBadge"></span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white mb-4" data-i18n-html="heroTitle"></h1>
+      <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-7" data-i18n="heroDesc"></p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#wizard" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-all">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span data-i18n="heroCtaStart"></span>
+        </a>
+        <button id="heroQuickCompareBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 font-semibold text-sm transition-all">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+          <span data-i18n="heroCtaDemo"></span>
+        </button>
+        <button id="heroDownloadSkillBtn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-sm transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span data-i18n="heroCtaDownload"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3-Step Interactive Wizard -->
+    <section id="wizard" class="mt-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-4 sm:px-8 pt-6 pb-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">LET'S FIND YOUR FIT</div>
+            <h2 class="text-xl font-bold mt-0.5" data-i18n="wizardHeading"></h2>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+            <span data-i18n="wizardPrivacy"></span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 sm:gap-4" role="tablist">
+          <button type="button" data-step-tab="1" class="step-tab flex items-center gap-1.5 sm:gap-3 px-2 py-2 sm:p-3 rounded-xl border transition-all text-left">
+            <span class="step-num w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            <div class="min-w-0">
+              <div class="text-[11px] sm:text-sm font-semibold leading-tight" data-i18n="step1Title"></div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate" data-i18n="step1Sub"></div>
+            </div>
+          </button>
+          <button type="button" data-step-tab="2" class="step-tab flex items-center gap-1.5 sm:gap-3 px-2 py-2 sm:p-3 rounded-xl border transition-all text-left">
+            <span class="step-num w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            <div class="min-w-0">
+              <div class="text-[11px] sm:text-sm font-semibold leading-tight" data-i18n="step2Title"></div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate" data-i18n="step2Sub"></div>
+            </div>
+          </button>
+          <button type="button" data-step-tab="3" class="step-tab flex items-center gap-1.5 sm:gap-3 px-2 py-2 sm:p-3 rounded-xl border transition-all text-left">
+            <span class="step-num w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            <div class="min-w-0">
+              <div class="text-[11px] sm:text-sm font-semibold leading-tight" data-i18n="step3Title"></div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate" data-i18n="step3Sub"></div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="stepPanel1" class="p-4 sm:p-8 fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div>
+            <label for="ageInput" class="block text-sm font-semibold mb-1.5" data-i18n="labelAge"></label>
+            <input id="ageInput" type="number" min="1" max="100" value="24"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="genderSelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelGender"></label>
+            <select id="genderSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <div>
+            <label for="regionSelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelRegion"></label>
+            <select id="regionSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <div>
+            <label for="heightInput" class="block text-sm font-semibold mb-1.5" data-i18n="labelHeight"></label>
+            <input id="heightInput" type="number" min="100" max="220" value="165"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="weightInput" class="block text-sm font-semibold mb-1.5" data-i18n="labelWeight"></label>
+            <input id="weightInput" type="number" min="25" max="200" value="54"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="shoeInput" class="block text-sm font-semibold mb-1.5" data-i18n="labelShoe"></label>
+            <input id="shoeInput" type="number" min="200" max="320" step="5" value="240"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="skinSelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelSkin"></label>
+            <select id="skinSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="authSelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelAuth"></label>
+            <select id="authSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+        </div>
+
+        <div class="mt-5 p-3.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900/70 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+          <span class="font-semibold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+            <i data-lucide="ruler" class="w-4 h-4"></i>
+            <span data-i18n="sizePreviewLabel"></span>
+          </span>
+          <span id="sizePreviewText" class="text-slate-700 dark:text-slate-200"></span>
+        </div>
+
+        <div class="mt-6">
+          <label class="block text-sm font-semibold mb-2.5" data-i18n="labelHobbies"></label>
+          <div id="hobbyChips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800">
+          <button id="resetAllBtn" type="button" class="text-sm text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-medium inline-flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span data-i18n="btnReset"></span>
+          </button>
+          <button type="button" data-go-step="2" class="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
+            <span data-i18n="btnNext2"></span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="stepPanel2" class="p-4 sm:p-8 hidden fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div class="md:col-span-2">
+            <label for="queryInput" class="block text-sm font-semibold mb-1.5" data-i18n="labelQuery"></label>
+            <input id="queryInput" type="text"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
+              <span class="text-slate-500 dark:text-slate-400 self-center mr-1" data-i18n="quickFillLabel"></span>
+              <div id="quickQueryChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div>
+            <label for="categorySelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelCategory"></label>
+            <select id="categorySelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <div>
+            <label for="budgetSelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelBudget"></label>
+            <select id="budgetSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <div>
+            <label for="prioritySelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelPriority"></label>
+            <select id="prioritySelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+
+          <div>
+            <label for="responseLangSelect" class="block text-sm font-semibold mb-1.5" data-i18n="labelRespLang"></label>
+            <select id="responseLangSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="한국어" selected>한국어</option>
+              <option value="简体中文">简体中文</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="notesInput" class="block text-sm font-semibold mb-1.5" data-i18n="labelNotes"></label>
+            <textarea id="notesInput" rows="2"
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-5 p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 flex items-start gap-2.5 text-xs text-amber-800 dark:text-amber-300">
+          <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span data-i18n-html="step2Notice"></span>
+        </div>
+
+        <div class="mt-8 flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" data-go-step="1" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span data-i18n="btnBack"></span>
+          </button>
+          <button id="generateRecBtn" type="button" class="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span data-i18n="btnGenerate"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="stepPanel3" class="p-4 sm:p-8 hidden fade-in">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-6">
+          <div id="profileSummaryChips" class="flex flex-wrap gap-2 text-xs"></div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-go-step="2" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-white dark:hover:bg-slate-900 transition-colors" data-i18n="btnEditPrefs"></button>
+            <button id="openAiModalBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1.5 transition-colors">
+              <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+              <span data-i18n="btnSendToAi"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div id="tierFilters" class="flex flex-wrap gap-2"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="liveApiFetchBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50 inline-flex items-center gap-1 transition-colors">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span data-i18n="btnFetchApi"></span>
+            </button>
+            <div class="text-xs text-slate-500 dark:text-slate-400" id="resultCountText"></div>
+          </div>
+        </div>
+
+        <div class="mb-7 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-sm text-left border-collapse min-w-[640px]">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-xs uppercase text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-3 px-4 font-semibold" data-i18n="thProduct"></th>
+                <th class="py-3 px-4 font-semibold" data-i18n="thPrice"></th>
+                <th class="py-3 px-4 font-semibold" data-i18n="thUnit"></th>
+                <th class="py-3 px-4 font-semibold" data-i18n="thChannel"></th>
+                <th class="py-3 px-4 font-semibold text-right" data-i18n="thAction"></th>
+              </tr>
+            </thead>
+            <tbody id="comparisonTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900"></tbody>
+          </table>
+        </div>
+
+        <div id="recommendationCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- AI Handoff -->
+        <div class="mt-8 p-5 rounded-2xl bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-indigo-950/50 dark:via-slate-900 dark:to-violet-950/40 border border-indigo-200/80 dark:border-indigo-800/70">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                <span data-i18n="handoffTitle"></span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1" data-i18n="handoffDesc"></p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button id="copyPromptBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span data-i18n="btnCopyProfile"></span>
+              </button>
+              <a id="openChatGptLink" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs sm:text-sm font-semibold transition-colors" data-i18n="btnOpenChatgpt"></a>
+              <a id="openGeminiLink" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs sm:text-sm font-semibold transition-colors" data-i18n="btnOpenGemini"></a>
+              <button id="resultsQrBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs sm:text-sm font-semibold transition-colors">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span data-i18n="btnQrShare"></span>
+              </button>
+            </div>
+          </div>
+          <pre id="generatedPromptPreview" class="mt-4 p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto max-h-48 leading-relaxed whitespace-pre-wrap"></pre>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
+            <h4 class="font-bold text-sm mb-2 flex items-center gap-1.5">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-600"></i>
+              <span data-i18n="safetyTitle"></span>
+            </h4>
+            <div id="safetyChecklist" class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300"></div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
+            <h4 class="font-bold text-sm mb-2 flex items-center gap-1.5">
+              <i data-lucide="message-square-text" class="w-4 h-4 text-indigo-600"></i>
+              <span data-i18n="csTitle"></span>
+            </h4>
+            <div id="csTemplates" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portals -->
+    <section id="portals" class="mt-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">GO STRAIGHT TO THE SOURCE</div>
+          <h2 class="text-2xl font-bold mt-0.5" data-i18n="portalsTitle"></h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="portalsDesc"></p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input id="portalQuickKeyword" type="text"
+            class="flex-1 sm:w-64 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      </div>
+      <div id="portalGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Utilities -->
+    <section id="tools" class="mt-14">
+      <div class="mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">BUYING ASSISTANT TOOLS</div>
+        <h2 class="text-2xl font-bold mt-0.5" data-i18n="toolsTitle"></h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+          <h3 class="font-bold text-base flex items-center gap-2 mb-4">
+            <i data-lucide="calculator" class="w-4 h-4 text-indigo-600"></i>
+            <span data-i18n="calcTitle"></span>
+          </h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-2.5">
+              <div class="font-semibold text-xs text-indigo-600 dark:text-indigo-400" data-i18n="calcPlanA"></div>
+              <div><label for="calcAPrice" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcPricePh"></label><input id="calcAPrice" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm" /></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label for="calcAShip" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcShipPh"></label><input id="calcAShip" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1.5 text-xs" /></div>
+                <div><label for="calcACoupon" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcCouponPh"></label><input id="calcACoupon" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1.5 text-xs" /></div>
+              </div>
+              <div><label for="calcAQty" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcQtyPh"></label><input id="calcAQty" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm" /></div>
+              <div class="pt-1 border-t border-slate-200 dark:border-slate-700 text-xs">
+                <div><span data-i18n="calcTotalLabel"></span><strong id="calcATotal">-</strong></div>
+                <div><span data-i18n="calcUnitLabel"></span><strong id="calcAUnit">-</strong></div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-2.5">
+              <div class="font-semibold text-xs text-emerald-600 dark:text-emerald-400" data-i18n="calcPlanB"></div>
+              <div><label for="calcBPrice" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcPricePh"></label><input id="calcBPrice" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm" /></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label for="calcBShip" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcShipPh"></label><input id="calcBShip" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1.5 text-xs" /></div>
+                <div><label for="calcBCoupon" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcCouponPh"></label><input id="calcBCoupon" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1.5 text-xs" /></div>
+              </div>
+              <div><label for="calcBQty" class="block text-[10px] font-medium text-slate-500 mb-0.5" data-i18n="calcQtyPh"></label><input id="calcBQty" type="number" class="calc-input w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm" /></div>
+              <div class="pt-1 border-t border-slate-200 dark:border-slate-700 text-xs">
+                <div><span data-i18n="calcTotalLabel"></span><strong id="calcBTotal">-</strong></div>
+                <div><span data-i18n="calcUnitLabel"></span><strong id="calcBUnit">-</strong></div>
+              </div>
+            </div>
+          </div>
+          <div id="calcVerdict" class="mt-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+          <h3 class="font-bold text-base flex items-center gap-2 mb-4">
+            <i data-lucide="calendar-check-2" class="w-4 h-4 text-indigo-600"></i>
+            <span data-i18n="calendarTitle"></span>
+          </h3>
+          <div id="calendarTips" class="space-y-2.5 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads & Setup -->
+    <section id="setup" class="mt-14 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">DOWNLOADS &amp; SETUP</div>
+          <h2 class="text-2xl font-bold mt-0.5" data-i18n="setupTitle"></h2>
+        </div>
+        <button id="downloadSkillBtn2" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shrink-0">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span data-i18n="setupDownloadBtn"></span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+          <div class="font-bold mb-1.5" data-i18n="setupG1Title"></div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="setupG1Desc"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+          <div class="font-bold mb-1.5" data-i18n="setupG2Title"></div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="setupG2Desc"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+          <div class="font-bold mb-1.5" data-i18n="setupG3Title"></div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="setupG3Desc"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="link-2" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+              <span data-i18n="cfgTitle"></span>
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5" data-i18n="cfgDesc"></p>
+          </div>
+          <button id="openShareFromSetupBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 text-xs font-semibold shrink-0 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors">
+            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btnOpenQr"></span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label for="cfgSiteUrl" class="block font-semibold mb-1" data-i18n="cfgSiteLabel"></label>
+            <input id="cfgSiteUrl" type="url" placeholder="https://your-site.pages.dev" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="cfgGptUrl" class="block font-semibold mb-1" data-i18n="cfgGptLabel"></label>
+            <input id="cfgGptUrl" type="url" placeholder="https://chatgpt.com/g/g-..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="cfgGemUrl" class="block font-semibold mb-1" data-i18n="cfgGemLabel"></label>
+            <input id="cfgGemUrl" type="url" placeholder="https://gemini.google.com/..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="cfgApiUrl" class="block font-semibold mb-1" data-i18n="cfgApiLabel"></label>
+            <input id="cfgApiUrl" type="url" placeholder="https://api.example.com" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-2.5">
+          <button id="saveAgentCfgBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors" data-i18n="btnSaveCfg"></button>
+          <button id="copyConfiguredShareUrlBtn" type="button" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs font-semibold transition-colors" data-i18n="btnCopyCfgShare"></button>
+          <span id="agentCfgStatus" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mt-14">
+      <div class="mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">HELP WITH YOUR SHOPPING</div>
+        <h2 class="text-2xl font-bold mt-0.5" data-i18n="faqTitle"></h2>
+      </div>
+      <div id="faqList" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4" data-i18n="footerText"></div>
+  </footer>
+
+  <!-- Buy Modal -->
+  <div id="buyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-xl fade-in">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span id="modalTierBadge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300"></span>
+          <h3 id="modalTitle" class="font-bold text-lg mt-1.5"></h3>
+          <p id="modalPrice" class="text-sm text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5"></p>
+        </div>
+        <button id="closeBuyModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mb-4">
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="modalQueryLabel"></div>
+        <div class="flex gap-2">
+          <input id="modalKoreanQuery" type="text" readonly class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-medium" />
+          <button id="modalCopyQueryBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shrink-0" data-i18n="btnCopy"></button>
+        </div>
+      </div>
+      <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2" data-i18n="modalPickPlatform"></div>
+      <div id="modalPlatformLinks" class="grid grid-cols-2 gap-2.5 mb-4"></div>
+      <div id="modalTrustNote" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-800 dark:text-amber-300"></div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">PASS IT ON</span>
+          <h3 class="font-bold text-lg mt-1" data-i18n="shareModalTitle"></h3>
+        </div>
+        <button id="closeShareModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4 text-xs font-semibold">
+        <button type="button" data-qr-tab="site" class="qr-tab py-2 rounded-lg transition-all" data-i18n="qrTabSite"></button>
+        <button type="button" data-qr-tab="gpt" class="qr-tab py-2 rounded-lg transition-all">ChatGPT</button>
+        <button type="button" data-qr-tab="gem" class="qr-tab py-2 rounded-lg transition-all">Gemini</button>
+      </div>
+      <div class="flex flex-col items-center justify-center p-5 rounded-2xl bg-white border border-slate-200 mb-4">
+        <div id="shareQrBox" class="w-44 h-44 flex items-center justify-center"></div>
+        <p id="shareQrCaption" class="text-[11px] text-slate-500 mt-3 text-center"></p>
+      </div>
+      <div class="flex gap-2 mb-4">
+        <input id="shareUrlInput" type="text" class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-medium" />
+        <button id="shareCopyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0" data-i18n="btnCopy"></button>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[11px]">
+        <button type="button" data-social-share="KakaoTalk" class="px-2.5 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-semibold hover:opacity-85">KakaoTalk</button>
+        <button type="button" data-social-share="WeChat" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-semibold hover:opacity-85" data-i18n="socialWechat"></button>
+        <a id="shareTelegramLink" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300 font-semibold hover:opacity-85">Telegram ↗</a>
+        <a id="shareWhatsappLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 font-semibold hover:opacity-85">WhatsApp ↗</a>
+        <a id="shareDirectOpenLink" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="ml-auto px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:border-indigo-400"></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg"></div>
+
+  <script>
+    const state = {
+      step: 1,
+      lang: 'ko',
+      hobbies: new Set(['skincare', 'fashion', 'living']),
+      tierFilter: 'all',
+      lastMatches: [],
+      qrTab: 'site',
+      agentCfg: { siteUrl: '', gptUrl: 'https://chatgpt.com/', gemUrl: 'https://gemini.google.com/', apiUrl: '' }
+    };
+
+    const T = {
+      zh: {
+        pageTitle: 'K-Shop for Me · 韩国智能购物推荐与比价助手',
+        brandSub: '韩国跨平台智能购物工作台',
+        navWizard: '智能推荐', navPortals: '平台直达', navTools: '实用工具', navSetup: '下载与接入', navFaq: '常见问题',
+        btnShare: '分享', btnCopy: '复制', btnBack: '上一步', btnReset: '清空重置',
+        heroBadge: '대한민국 · 兼容 ChatGPT / Gemini / Claude 购物工作流',
+        heroTitle: '在韩国买对每一件东西，<br class="hidden sm:block" />从你的真实画像开始。',
+        heroDesc: '填入年龄、身高体重、兴趣爱好与预算，直接在当前界面生成分档推荐名单、跨平台性价比对比、正品与 KC 核验清单，并一键直达韩国购物网站/App 完成下单。',
+        heroCtaStart: '开始定制我的推荐', heroCtaDemo: '一键体验样例推荐', heroCtaDownload: '下载 SKILL.md',
+        wizardHeading: '告诉我们你的画像与购物需求',
+        wizardPrivacy: '所有信息仅保存在当前浏览器内存，不会上传服务器',
+        step1Title: '你的画像', step1Sub: '年龄 · 身高体重 · 爱好',
+        step2Title: '需求与偏好', step2Sub: '想买什么 · 预算 · 平台',
+        step3Title: '对比与下单', step3Sub: '推荐名单 · 链接直达 · AI',
+        labelAge: '年龄', labelGender: '性别 / 适用对象', labelRegion: '常驻地区（影响配送/线下门店）',
+        labelHeight: '身高 (cm) · 用于尺码推荐', labelWeight: '体重 (kg) · 用于尺码推荐', labelShoe: '鞋码 (韩国 mm) · 选填',
+        labelSkin: '肤质 / 敏感情况', labelAuth: '在韩支付与实名认证状态（影响推荐渠道）',
+        sizePreviewLabel: '实时尺码参考：', labelHobbies: '兴趣爱好与日常场景（可多选，用于个性化选品）',
+        btnNext2: '下一步：购物需求与偏好',
+        labelQuery: '想买什么 / 要解决什么问题？（留空则按你的画像推荐）',
+        queryPlaceholder: '例如：适合混油皮的平价防晒霜、15万韩元内的吹风机、秋冬宽松卫衣、蛋白粉...',
+        quickFillLabel: '快捷填入：',
+        labelCategory: '商品品类', labelBudget: '单件预算上限 (KRW)', labelPriority: '核心决策权重',
+        labelRespLang: 'AI 助手回复语言', labelNotes: '忌口 / 过敏源 / 其他硬性要求（选填）',
+        notesPlaceholder: '例如：不要含酒精/香精、需要 220V 韩国圆孔插头、必须支持免费退货、周五前要送到...',
+        step2Notice: '页面内展示的是基于韩国主流正品渠道的<strong>参考价格区间与分档对比</strong>，并附真实平台搜索直达链接。需要核对<strong>今天此刻的秒杀价/库存</strong>时，可点击结果页的“一键复制画像”直达 ChatGPT 或 Gemini 实时检索。',
+        btnGenerate: '生成对比推荐名单',
+        btnEditPrefs: '修改需求', btnSendToAi: '带画像直达 AI 实时比价',
+        thProduct: '商品 / 档位', thPrice: '参考价区间 (KRW)', gradeCLabel: 'C级 参考行情', thUnit: '单位成本 / 核心亮点', thChannel: '推荐正品渠道', thAction: '快捷操作',
+        btnDirectCompare: '直达比价 ↗', btnOpenBuyModal: '辅助购买弹窗', trustPrefix: '核验提示：',
+        handoffTitle: '下一步：一键把你的画像发送到 ChatGPT / Gemini 核验今日实时最低价',
+        handoffDesc: '复制下方生成的结构化画像指令后，打开任意 AI 助手粘贴发送即可获得联网实时核价与防坑审计。',
+        btnCopyProfile: '1. 一键复制我的画像', btnOpenChatgpt: '打开 ChatGPT ↗', btnOpenGemini: '打开 Gemini ↗', btnQrShare: '扫码分享',
+        safetyTitle: '正品与安全核验清单（点击可勾选）', csTitle: '常用韩语客服话术（一键复制）',
+        portalsTitle: '韩国主流正品购物平台一键直达',
+        portalsDesc: '支持直接输入韩语或中文关键词，点击卡片直达对应官网搜索结果页（手机端会自动唤醒 App）',
+        portalPlaceholder: '输入关键词一键搜所有平台...',
+        toolsTitle: '下单前必算：性价比计算器与韩国尺码换算',
+        calcTitle: '真实到手价与单位单价对比器', calcPlanA: '方案 A（例如：单瓶装）', calcPlanB: '方案 B（例如：1+1 企划套）',
+        calcTotalLabel: '到手总价：', calcUnitLabel: '每单位：',
+        calcPricePh: '标价 KRW', calcShipPh: '运费', calcCouponPh: '券/返现', calcQtyPh: '容量/数量',
+        calendarTitle: '韩国大促节点与海淘 (직구) 避坑提醒',
+        setupTitle: '将这套工作流接入 ChatGPT / Gemini / Claude',
+        setupDownloadBtn: '下载 korea-shopping-advisor-SKILL.md',
+        setupG1Title: '1. Gemini Apps / Gems', setupG1Desc: '在技能库中直接启用 <code>korea-shopping-advisor</code>，或在创建 Gem 时粘贴 SKILL.md 内容，之后粘贴本页画像即可联网核价。',
+        setupG2Title: '2. ChatGPT Custom GPT', setupG2Desc: '新建 GPT，将下载的 <code>SKILL.md</code> 内容粘贴至 Instructions 或上传至 Knowledge，开启 Web Search 即可对比实时低价。',
+        setupG3Title: '3. Claude / Cursor / 其他 Agent', setupG3Desc: '放入 Claude Project Knowledge 或本地 <code>skills/korea-shopping-advisor/SKILL.md</code> 目录，跨平台无缝通用。',
+        cfgTitle: '自定义你的专属 Agent 链接（仿 K-Job for Me 扫码分享）',
+        cfgDesc: '填入你发布的 Custom GPT / Gemini Gem 链接与网页公网地址，保存后自动更新页面按钮和二维码（支持带参数分享给朋友，无需改代码）。',
+        btnOpenQr: '打开分享二维码', cfgSiteLabel: '公网网页地址（部署后填入）', cfgGptLabel: '你的 ChatGPT Custom GPT 链接', cfgGemLabel: '你的 Gemini Gem / 专属链接', cfgApiLabel: 'FastAPI 后端地址（可选，用于实时 API/快照）', btnFetchApi: '拉取后端 API', apiNotConfigured: '请先在下方「自定义链接」填入 FastAPI 后端地址', apiFetching: '正在请求后端 API...', apiError: '后端未启动或无法访问，已保持本地参考数据', apiLiveOk: '已拉取 Naver 官方 API（{n} 条 · B级）', apiSnapOk: '已拉取离线快照（{n} 条 · C级）',
+        btnSaveCfg: '保存并更新链接', btnCopyCfgShare: '复制带专属 Agent 的分享链接', cfgSaved: '已保存并更新页面跳转与二维码',
+        faqTitle: '常见问题',
+        footerText: 'K-Shop for Me · 独立跨平台韩国购物推荐与比价工作台 · 不收集任何个人隐私与账号信息，下单前请务必在对应官方平台核对实时价格与退换规则。',
+        modalQueryLabel: '韩语精准搜索词（可一键复制去 App 搜）', modalPickPlatform: '选择平台直接打开搜索页 / 唤醒手机应用',
+        shareModalTitle: '扫码打开 / 分享 K-Shop for Me', qrTabSite: '网页链接', socialWechat: '微信',
+        modalPriceLabel: '参考价区间：', modalTrustPrefix: '防坑/正品核验：',
+        qrSiteDefaultCaption: '手机相机或微信/KakaoTalk 扫码即可直接访问（隐私仅留本地）',
+        qrSitePreviewWarn: '临时预览地址在微信/手机相机打不开（会显示 404），请先部署并填入公网域名，或切换上方 ChatGPT / Gemini 标签生成扫码。',
+        qrGptCaption: '扫码直达你的 ChatGPT Custom GPT 专属购物助手', qrGemCaption: '扫码直达你的 Gemini Gem / 技能对话入口',
+        qrBoxWarnTitle: '当前是本地预览页，无公网网址', qrBoxWarnBody: '部署到 Cloudflare Pages / GitHub Pages 后填入下方输入框，即可生成微信与相机可扫的真实二维码。',
+        qrBoxDownloadBtn: '下载 index.html', qrDirectOpen: '直接打开 ↗', qrDeployCloudflare: '去 Cloudflare 部署 ↗',
+        qrUrlPh: '部署后粘贴你的 https://... 公网网址',
+        toastCopied: '已复制到剪贴板', toastCopiedQuery: '已复制韩语搜索词', toastCopiedCs: '已复制韩语客服话术',
+        toastCopiedPrompt: '已复制画像指令！可直接粘贴到 ChatGPT / Gemini', toastCopiedShare: '已复制带专属 Agent 参数的分享链接',
+        toastSavedCfg: '已保存专属 Agent 链接', toastReset: '已重置表单选项', toastDownloadedSkill: '已下载 korea-shopping-advisor-SKILL.md',
+        toastDownloadedHtml: '已下载 index.html，上传至 Cloudflare Pages 或 GitHub Pages 即可上线',
+        toastFilled: '已填入：', toastShareVia: '已复制链接，请打开 {app} 粘贴分享',
+        emptyTierMsg: '当前档位暂无匹配项，请切换回“全部推荐”',
+        matchedCount: '已匹配 {n} 件商品',
+        tierLabels: { all: '全部推荐', value: '高性价比', budget: '入门省钱', premium: '旗舰进阶', offline: '线下救急' },
+        authShort: { korean_full: '韩国实名全功能', foreign_card: '外卡友好模式', tourist: '旅游退税模式' },
+        budgetUnlimited: '不限', ageUnit: '{n}岁', budgetChip: '预算: ≤{n}万₩', budgetChipAll: '预算: 不限',
+        sizeEmpty: '输入身高与体重后自动估算韩国尺码',
+        sizeFmt: '韩国{g}参考 {top} · 裤装 {waist}{shoe}', sizeShoe: ' · 鞋码 {s}mm',
+        sizeFemale: '女装', sizeMale: '男/中性装',
+        calcEmpty: '请输入方案 A 与方案 B 的标价和容量/数量后自动对比。',
+        calcTie: '两套方案单位成本基本持平，优先选配送更快或退换更方便的渠道。',
+        calcWinA: '方案 A 更划算！单位成本比方案 B 低约 {pct}%（每单位省 {diff} ₩）。',
+        calcWinB: '方案 B 更划算！单位成本比方案 A 低约 {pct}%（每单位省 {diff} ₩）。',
+        genderOpts: [
+          ['male', '男性 (남성)'], ['female', '女性 (여성)'], ['unisex', '通用 / 不限 (남녀공용)'], ['gift', '送礼用 (선물용)']
+        ],
+        regionOpts: [
+          ['seoul', '首尔 (서울) · 火箭/凌晨达全覆盖'], ['gyeonggi', '京畿 / 仁川 (경기/인천)'],
+          ['gyeongsan', '庆山 / 大邱 (경산/대구)'], ['busan', '釜山 (부산)'],
+          ['daejeon', '大田 / 世宗 / 光州'], ['jeju', '济州岛 (제주 · 注意额外运费)']
+        ],
+        skinOpts: [
+          ['normal', '不涉及 / 一般中性'], ['combo', '混油皮 / 易长闭口痘痘'],
+          ['dry', '干皮 / 换季起皮'], ['sensitive', '敏感肌 / 易泛红 (需低敏无香)'], ['oily', '大油皮 / 控油毛孔']
+        ],
+        authOpts: [
+          ['korean_full', '我有韩国手机号 + 韩国银行卡/KakaoPay（可正常 본인인증）'],
+          ['foreign_card', '仅持有国际信用卡 / 暂时无法实名（优先海外卡与 Global 站）'],
+          ['tourist', '短期旅游（优先线下可退税 Tax Refund 或酒店收货）']
+        ],
+        catOpts: [
+          ['all', '智能匹配（根据画像与关键词）'], ['beauty', '美妆护肤 (Olive Young / Hwahae)'],
+          ['fashion', '服饰鞋包 (Musinsa / 29CM / KREAM)'], ['electronics', '数码家电 (Danawa / 官方A/S)'],
+          ['living', '日用家居 / 租房 (Coupang / Daiso / Kurly)'], ['fitness', '健身运动 / 户外'], ['health', '保健食品 / 营养补剂 (식약처)']
+        ],
+        budgetOpts: [
+          ['30000', '3 万韩元以内（学生/平价）'], ['80000', '8 万韩元以内（日常高性价比）'],
+          ['200000', '20 万韩元以内（进阶品质）'], ['500000', '50 万韩元以内（高端/大件）'], ['9999999', '不限预算（按综合价值推荐）']
+        ],
+        priorityOpts: [
+          ['value', '综合性价比最高（单位成本最优）'], ['auth', '绝对正品 & 官方 A/S 优先'],
+          ['speed', '最快配送（로켓배송 / 오늘드림 当日达）'], ['budget', '极致省钱 / 平替优先（含 Daiso）'], ['premium', '口碑旗舰 / 送礼颜值优先']
+        ],
+        quickQueries: [
+          ['保湿防晒霜', 'beauty', '保湿防晒霜'], ['吹风机', 'electronics', '高速吹风机'],
+          ['秋冬卫衣', 'fashion', '秋冬卫衣'], ['乳清蛋白粉', 'fitness', '乳清蛋白粉'],
+          ['租房收纳', 'living', '租房收纳神器'], ['维生素益生菌', 'health', '保健品/维C']
+        ],
+        safetyItems: [
+          'Coupang 优先确认是 로켓배송 (自营直发)，警惕低价第三方卖家',
+          'Naver 购物优先筛选 브랜드스토어 / 공식판매처',
+          '电子产品必查 KC 인증 + 220V / 60Hz 韩国圆孔插头与国内 A/S',
+          '美妆与保健品检查 제조일자/유통기한 及 화해 / 식약처 认证信息',
+          '翻看 낮은 평점순 (差评) 与 한달 사용 리뷰，过滤 체험단 刷单评',
+          '海外直购 (직구) 备好 개인통관고유부호 (PCCC)，核对 $150/$200 免税线'
+        ],
+        csLabels: ['询问保质期', '核实正品与 A/S', '询问发货时间', '瑕疵申请退换'],
+        calendarTips: [
+          ['3/6/9/12月', 'rose', '<strong>Olive Young 올영세일</strong>：K-Beauty 囤货最优节点，企划套装常叠加满减券。'],
+          ['5月 / 11月', 'amber', '<strong>빅스마일데이 / 십일절 / 黑五</strong>：Gmarket、11st、Coupang 数码家电与大件全年好价。'],
+          ['PCCC 海关', 'sky', '海外直购需填个人通关号（개인통관고유부호），一般国家免税额度 <strong>$150</strong>，美国直邮清单通关 <strong>$200</strong>。'],
+          ['电压安全', 'emerald', '韩国标准 <strong>220V / 60Hz</strong>（Type C/F 圆孔），电器优先认准 <strong>KC 인증</strong>。']
+        ],
+        faqs: [
+          ['为什么这个工作台比直接问 AI 更好用？', '它把个人维度（年龄、身高体重、肤质、鞋码、常驻地区、实名/外卡状态、爱好、预算）固化成结构化工作流：既能直接在当前页面做尺码换算、分档对比、单位单价计算和跳转平台，也能一键带画像进 ChatGPT/Gemini 实时核价。'],
+          ['页面上的价格是实时抓取的吗？', '为保证秒开且不虚构数据，页面内展示基于韩国主流正品渠道的参考价格区间（KRW）。点击“直达比价”打开实时页面核对，或复制画像交给联网 ChatGPT/Gemini 核价。'],
+          ['没有韩国手机号实名 (본인인증) 或韩国银行卡怎么办？', '在 Step 1 选择“仅持有国际信用卡”或“短期旅游”，结果会自动提醒优先走 Gmarket Global、Olive Young Global 或线下退税门店。'],
+          ['怎么接入我自己的 ChatGPT 或 Gemini？', '点击“下载 SKILL.md”获取通用技能文件，放入 ChatGPT Custom GPT Instructions/Knowledge、Claude Project 或 Gemini 技能库即可跨平台复用。']
+        ]
+      },
+      ko: {
+        pageTitle: 'K-Shop for Me · 한국 스마트 쇼핑 비교 워크벤치',
+        brandSub: '한국 스마트 쇼핑 비교 워크벤치',
+        navWizard: '맞춤 추천', navPortals: '쇼핑몰 바로가기', navTools: '유틸리티', navSetup: '다운로드/연동', navFaq: 'FAQ',
+        btnShare: '공유', btnCopy: '복사', btnBack: '이전', btnReset: '초기화',
+        heroBadge: '대한민국 · ChatGPT / Gemini / Claude 호환 워크플로우',
+        heroTitle: '한국에서 실패 없는 쇼핑,<br class="hidden sm:block" />나만의 프로필부터 시작하세요.',
+        heroDesc: '나이, 키/몸무게, 취미와 예산을 입력하면 등급별 추천 리스트, 플랫폼 간 가성비 비교, 정품/KC 인증 체크리스트와 쇼핑몰 바로가기 링크를 한 번에 제공합니다.',
+        heroCtaStart: '맞춤 추천 시작하기', heroCtaDemo: '샘플 추천 바로 보기', heroCtaDownload: 'SKILL.md 다운로드',
+        wizardHeading: '프로필과 쇼핑 조건을 입력해 주세요',
+        wizardPrivacy: '입력 정보는 현재 브라우저에만 머물며 서버로 전송되지 않습니다',
+        step1Title: '프로필', step1Sub: '나이 · 체형 · 취미',
+        step2Title: '조건 설정', step2Sub: '품목 · 예산 · 우선순위',
+        step3Title: '비교·구매', step3Sub: '추천 목록 · 링크 · AI',
+        labelAge: '나이', labelGender: '성별 / 대상', labelRegion: '거주 지역 (배송/오프라인 매장)',
+        labelHeight: '키 (cm) · 사이즈 추천용', labelWeight: '몸무게 (kg) · 사이즈 추천용', labelShoe: '신발 사이즈 (mm) · 선택',
+        labelSkin: '피부 타입 / 민감도', labelAuth: '한국 결제 및 본인인증 상태',
+        sizePreviewLabel: '실시간 사이즈 참고:', labelHobbies: '관심사 / 라이프스타일 (복수 선택 가능)',
+        btnNext2: '다음: 구매 조건 입력',
+        labelQuery: '찾고 있는 상품 / 해결할 고민 (비워두면 프로필 맞춤 추천)',
+        queryPlaceholder: '예: 지복합성 가성비 선크림, 15만원 이하 드라이기, 가을 맨투맨, 단백질 보충제...',
+        quickFillLabel: '빠른 입력:',
+        labelCategory: '상품 카테고리', labelBudget: '개당 예산 상한 (KRW)', labelPriority: '우선순위',
+        labelRespLang: 'AI 답변 언어', labelNotes: '알레르기 / 성분 / 기타 필수 조건 (선택)',
+        notesPlaceholder: '예: 무향/무알콜, 220V 국내 정발, 무료반품 가능, 금요일 전 도착...',
+        step2Notice: '본 화면의 가격은 한국 주요 정품 채널 기준 <strong>참고 가격 구간</strong>입니다. <strong>지금 이 순간의 실시간 특가/재고</strong>는 상품 바로가기 또는 아래 AI 프로필 복사를 통해 확인하세요.',
+        btnGenerate: '비교 추천 리스트 생성',
+        btnEditPrefs: '조건 수정', btnSendToAi: '프로필 복사해 AI 실시간 비교',
+        thProduct: '상품 / 등급', thPrice: '참고 가격 구간 (KRW)', gradeCLabel: 'C급 참고가', thUnit: '단가 / 핵심 장점', thChannel: '추천 정품 채널', thAction: '바로가기',
+        btnDirectCompare: '가격 비교 ↗', btnOpenBuyModal: '구매 도우미 팝업', trustPrefix: '체크 포인트: ',
+        handoffTitle: '다음 단계: ChatGPT / Gemini에 프로필을 보내 실시간 최저가 검증하기',
+        handoffDesc: '아래 구조화된 프로필 프롬프트를 복사해 원하는 AI에 붙여넣으면 실시간 검색과 위험 점검을 받을 수 있습니다.',
+        btnCopyProfile: '1. 내 프로필 복사', btnOpenChatgpt: 'ChatGPT 열기 ↗', btnOpenGemini: 'Gemini 열기 ↗', btnQrShare: 'QR 공유',
+        safetyTitle: '정품 및 안전 체크리스트 (클릭해 체크)', csTitle: '자주 쓰는 한국어 CS 문의 문구 (복사)',
+        portalsTitle: '한국 주요 정품 쇼핑몰 바로가기',
+        portalsDesc: '키워드를 입력하고 카드를 누르면 해당 쇼핑몰 검색 결과 페이지(앱 연동)로 바로 이동합니다.',
+        portalPlaceholder: '키워드 입력 후 전 쇼핑몰 검색...',
+        toolsTitle: '결제 전 필수: 가성비 계산기 & 한국 사이즈 참고',
+        calcTitle: '실제 체감가 / 단위 단가 비교기', calcPlanA: '옵션 A (예: 단품)', calcPlanB: '옵션 B (예: 1+1 기획)',
+        calcTotalLabel: '총 체감가: ', calcUnitLabel: '단위당: ',
+        calcPricePh: '판매가 KRW', calcShipPh: '배송비', calcCouponPh: '쿠폰/적립', calcQtyPh: '용량/수량',
+        calendarTitle: '한국 주요 세일 일정 & 해외직구 주의사항',
+        setupTitle: '이 워크플로우를 ChatGPT / Gemini / Claude에 연동하기',
+        setupDownloadBtn: 'korea-shopping-advisor-SKILL.md 다운로드',
+        setupG1Title: '1. Gemini Apps / Gems', setupG1Desc: '스킬 라이브러리에서 <code>korea-shopping-advisor</code>를 활성화하거나 Gem에 SKILL.md를 붙여넣은 뒤 프로필을 전달하세요.',
+        setupG2Title: '2. ChatGPT Custom GPT', setupG2Desc: '새 GPT의 Instructions에 <code>SKILL.md</code>를 붙여넣거나 Knowledge에 업로드하고 웹 검색을 켜면 실시간 비교가 가능합니다.',
+        setupG3Title: '3. Claude / Cursor / 기타 에이전트', setupG3Desc: 'Claude Project Knowledge 또는 <code>skills/korea-shopping-advisor/SKILL.md</code>에 추가하면 동일하게 동작합니다.',
+        cfgTitle: '나만의 전용 Agent 링크 설정 (QR 공유)',
+        cfgDesc: '배포한 웹사이트 주소와 Custom GPT / Gemini Gem 링크를 저장하면 버튼과 QR 코드가 자동 갱신됩니다.',
+        btnOpenQr: '공유 QR 열기', cfgSiteLabel: '공개 웹사이트 주소 (배포 후 입력)', cfgGptLabel: 'ChatGPT Custom GPT 링크', cfgGemLabel: 'Gemini Gem / 전용 링크', cfgApiLabel: 'FastAPI 백엔드 주소 (선택, API/스냅샷 연동)', btnFetchApi: '백엔드 API 조회', apiNotConfigured: '하단 설정에 FastAPI 백엔드 주소를 먼저 입력하세요', apiFetching: '백엔드 API 요청 중...', apiError: '백엔드에 연결할 수 없어 로컬 참고 데이터를 유지합니다', apiLiveOk: 'Naver 공식 API 조회 완료 ({n}건 · B급)', apiSnapOk: '오프라인 스냅샷 조회 완료 ({n}건 · C급)',
+        btnSaveCfg: '저장 및 링크 업데이트', btnCopyCfgShare: '전용 Agent 포함 공유 링크 복사', cfgSaved: '저장 및 버튼/QR 업데이트 완료',
+        faqTitle: '자주 묻는 질문',
+        footerText: 'K-Shop for Me · 독립 크로스플랫폼 한국 쇼핑 비교 워크벤치 · 개인정보를 서버에 저장하지 않습니다. 결제 전 공식 페이지에서 실시간 가격과 반품 조건을 꼭 확인하세요.',
+        modalQueryLabel: '한국어 정밀 검색어 (복사해 앱에서 검색)', modalPickPlatform: '이동할 쇼핑몰 선택 (검색 결과 바로 열기)',
+        shareModalTitle: 'QR 스캔 / K-Shop for Me 공유', qrTabSite: '웹 링크', socialWechat: '위챗(WeChat)',
+        modalPriceLabel: '참고 가격 구간: ', modalTrustPrefix: '정품/리스크 체크: ',
+        qrSiteDefaultCaption: '휴대폰 카메라나 카카오톡으로 스캔해 바로 열 수 있습니다.',
+        qrSitePreviewWarn: '현재 임시 미리보기 주소는 외부(카카오톡/위챗/카메라)에서 404가 표시됩니다. 먼저 배포 후 공개 URL을 입력하세요.',
+        qrGptCaption: '스캔하여 내 ChatGPT Custom GPT로 바로 이동', qrGemCaption: '스캔하여 내 Gemini Gem으로 바로 이동',
+        qrBoxWarnTitle: '로컬 미리보기 중 (공개 URL 없음)', qrBoxWarnBody: 'Cloudflare Pages 또는 GitHub Pages에 배포한 뒤 아래 입력창에 주소를 넣으면 실제 QR이 생성됩니다.',
+        qrBoxDownloadBtn: 'index.html 다운로드', qrDirectOpen: '바로 열기 ↗', qrDeployCloudflare: 'Cloudflare 배포하기 ↗',
+        qrUrlPh: '배포 후 https://... 공개 URL 붙여넣기',
+        toastCopied: '클립보드에 복사되었습니다', toastCopiedQuery: '한국어 검색어를 복사했습니다', toastCopiedCs: 'CS 문의 문구를 복사했습니다',
+        toastCopiedPrompt: '프로필 프롬프트를 복사했습니다! ChatGPT/Gemini에 붙여넣으세요', toastCopiedShare: '전용 Agent 포함 공유 링크를 복사했습니다',
+        toastSavedCfg: '전용 Agent 링크를 저장했습니다', toastReset: '입력 항목을 초기화했습니다', toastDownloadedSkill: 'korea-shopping-advisor-SKILL.md 다운로드 완료',
+        toastDownloadedHtml: 'index.html 다운로드 완료 (Cloudflare/GitHub Pages 업로드용)',
+        toastFilled: '입력됨: ', toastShareVia: '링크가 복사되었습니다. {app}에서 붙여넣어 공유하세요.',
+        emptyTierMsg: '선택한 등급에 맞는 항목이 없습니다. "전체 추천"을 눌러보세요.',
+        matchedCount: '총 {n}개 상품 매칭',
+        tierLabels: { all: '전체 추천', value: '가성비', budget: '입문/절약', premium: '프리미엄', offline: '오프라인 급구' },
+        authShort: { korean_full: '한국 본인인증 가능', foreign_card: '해외카드 친화', tourist: '관광객 택스리펀' },
+        budgetUnlimited: '제한 없음', ageUnit: '{n}세', budgetChip: '예산: ≤{n}만₩', budgetChipAll: '예산: 무제한',
+        sizeEmpty: '키와 몸무게를 입력하면 한국 사이즈가 계산됩니다',
+        sizeFmt: '한국 {g} 참고 {top} · 하의 {waist}{shoe}', sizeShoe: ' · 신발 {s}mm',
+        sizeFemale: '여성복', sizeMale: '남성/공용',
+        calcEmpty: '옵션 A와 옵션 B의 판매가 및 용량/수량을 입력하면 자동으로 비교됩니다.',
+        calcTie: '두 옵션의 단위 단가가 거의 동일합니다. 배송과 반품이 편리한 곳을 고르세요.',
+        calcWinA: '옵션 A가 더 저렴합니다! 단위 단가 약 {pct}% 절약 (단위당 {diff} ₩).',
+        calcWinB: '옵션 B가 더 저렴합니다! 단위 단가 약 {pct}% 절약 (단위당 {diff} ₩).',
+        genderOpts: [
+          ['male', '남성'], ['female', '여성'], ['unisex', '남녀공용 / 무관'], ['gift', '선물용']
+        ],
+        regionOpts: [
+          ['seoul', '서울 · 로켓/샛별배송 전 지역'], ['gyeonggi', '경기 / 인천'],
+          ['gyeongsan', '경산 / 대구'], ['busan', '부산'], ['daejeon', '대전 / 세종 / 광주'], ['jeju', '제주도 (추가 배송비 주의)']
+        ],
+        skinOpts: [
+          ['normal', '무관 / 일반 중성'], ['combo', '지복합성 / 트러블'],
+          ['dry', '건성 / 각질'], ['sensitive', '민감성 / 저자극 무향'], ['oily', '지성 / 모공 관리']
+        ],
+        authOpts: [
+          ['korean_full', '한국 휴대폰 + 국내 카드/간편결제 보유 (본인인증 가능)'],
+          ['foreign_card', '해외 카드만 보유 / 본인인증 불가 (Global 몰 우선)'],
+          ['tourist', '단기 여행 (오프라인 택스리펀 / 호텔 수령 우선)']
+        ],
+        catOpts: [
+          ['all', '자동 매칭 (프로필·키워드 기반)'], ['beauty', '뷰티 / 스킨케어 (올리브영 / 화해)'],
+          ['fashion', '패션 / 슈즈 (무신사 / 29CM / KREAM)'], ['electronics', '디지털 / 가전 (다나와 / 공식 A/S)'],
+          ['living', '리빙 / 자취용품 (쿠팡 / 다이소 / 컬리)'], ['fitness', '헬스 / 아웃도어'], ['health', '건강기능식품 (식약처 인증)']
+        ],
+        budgetOpts: [
+          ['30000', '3만 원 이하 (학생/가성비)'], ['80000', '8만 원 이하 (일상 추천)'],
+          ['200000', '20만 원 이하 (중급/프리미엄)'], ['500000', '50만 원 이하 (고가/가전)'], ['9999999', '예산 제한 없음']
+        ],
+        priorityOpts: [
+          ['value', '가성비 최우선 (단위 단가 최적)'], ['auth', '정품 · 공식 A/S 최우선'],
+          ['speed', '빠른 배송 (로켓배송 / 오늘드림)'], ['budget', '최저가 · 대체품 우선 (다이소 포함)'], ['premium', '브랜드 / 선물 만족도 우선']
+        ],
+        quickQueries: [
+          ['수분 선크림', 'beauty', '수분 선크림'], ['헤어 드라이기', 'electronics', '헤어 드라이기'],
+          ['맨투맨', 'fashion', '가을 맨투맨'], ['단백질 보충제', 'fitness', '단백질 보충제'],
+          ['자취 수납함', 'living', '자취 수납함'], ['유산균 비타민', 'health', '유산균 비타민']
+        ],
+        safetyItems: [
+          '쿠팡은 판매자배송보다 로켓배송(직매입)을 우선 확인하세요',
+          '네이버 쇼핑은 브랜드스토어 / 공식판매처 여부를 확인하세요',
+          '전자제품은 KC 인증, 220V / 60Hz, 국내 정식 A/S 가능 여부를 체크하세요',
+          '화장품/건강식품은 제조일자·유통기한과 화해/식약처 인증을 확인하세요',
+          '낮은 평점순과 한달 사용 리뷰를 보고 체험단·협찬 리뷰는 걸러내세요',
+          '해외직구는 개인통관고유부호(PCCC)와 면세 한도($150 / 미국 $200)를 확인하세요'
+        ],
+        csLabels: ['유통기한 문의', '정품 및 A/S 확인', '출고 일정 문의', '불량 교환/반품'],
+        calendarTips: [
+          ['3/6/9/12월', 'rose', '<strong>올리브영 올영세일</strong>: K-뷰티 기획세트와 쿠폰을 함께 노리기 좋은 시기입니다.'],
+          ['5월 / 11월', 'amber', '<strong>빅스마일데이 / 십일절 / 블프</strong>: G마켓·11번가·쿠팡 가전 및 생필품 연중 특가 시즌입니다.'],
+          ['PCCC 통관', 'sky', '해외직구 시 개인통관고유부호 필수. 일반 국가 <strong>$150</strong>, 미국 목록통관 <strong>$200</strong> 한도 참고.'],
+          ['전압/안전', 'emerald', '한국 표준 <strong>220V / 60Hz</strong> (C/F 타입). 가전은 <strong>KC 인증</strong> 여부를 우선 확인하세요.']
+        ],
+        faqs: [
+          ['그냥 AI에게 바로 물어보는 것과 무엇이 다른가요?', '나이, 체형, 피부 타입, 결제 가능 여부, 예산을 구조화해 한 번에 입력하고, 사이즈 계산·단가 비교·쇼핑몰 바로가기를 페이지에서 즉시 처리한 뒤 AI에게 정밀 실시간 검증을 맡길 수 있습니다.'],
+          ['화면에 표시된 가격은 실시간 최저가인가요?', '빠른 속도와 신뢰성을 위해 페이지에는 참고 가격 구간(KRW)을 표시합니다. 실제 현재가와 재고는 바로가기 링크나 AI 실시간 검색으로 확인하세요.'],
+          ['한국 휴대폰 본인인증이나 국내 카드가 없으면 어떻게 하나요?', '1단계에서 "해외 카드만 보유" 또는 "단기 여행"을 선택하면 Gmarket Global, Olive Young Global, 오프라인 택스리펀 매장 위주로 안내합니다.'],
+          ['내 ChatGPT / Gemini에 어떻게 연결하나요?', '"SKILL.md 다운로드" 버튼으로 파일을 받아 Custom GPT Instructions/Knowledge, Claude Project, Gemini 스킬에 넣으면 됩니다.']
+        ]
+      },
+      en: {
+        pageTitle: 'K-Shop for Me · Smart Korea Shopping Workbench',
+        brandSub: 'Smart Korea Shopping Workbench',
+        navWizard: 'Recommender', navPortals: 'Portals', navTools: 'Tools', navSetup: 'Setup', navFaq: 'FAQ',
+        btnShare: 'Share', btnCopy: 'Copy', btnBack: 'Back', btnReset: 'Reset',
+        heroBadge: 'South Korea · Works with ChatGPT, Gemini & Claude',
+        heroTitle: 'Shop smarter in South Korea,<br class="hidden sm:block" />starting with your profile.',
+        heroDesc: 'Enter your age, height/weight, hobbies, and budget to compare value tiers across Korean platforms, check authenticity & KC rules, and jump straight to Coupang, Olive Young, or Musinsa.',
+        heroCtaStart: 'Build my recommendation', heroCtaDemo: 'Try sample results', heroCtaDownload: 'Download SKILL.md',
+        wizardHeading: 'Tell us about you & what you need',
+        wizardPrivacy: 'All answers stay strictly in browser memory and are never uploaded',
+        step1Title: 'Profile', step1Sub: 'Age · Size · Hobbies',
+        step2Title: 'Preferences', step2Sub: 'Item · Budget · Priority',
+        step3Title: 'Compare', step3Sub: 'List · Links · AI',
+        labelAge: 'Age', labelGender: 'Gender / Target', labelRegion: 'Region in Korea (delivery/stores)',
+        labelHeight: 'Height (cm) · sizing', labelWeight: 'Weight (kg) · sizing', labelShoe: 'Shoe size (Korean mm) · optional',
+        labelSkin: 'Skin type / Sensitivity', labelAuth: 'Payment & Korean ID verification (본인인증)',
+        sizePreviewLabel: 'Estimated Korean size:', labelHobbies: 'Interests & daily scenarios (multi-select)',
+        btnNext2: 'Next: Shopping preferences',
+        labelQuery: 'What do you want to buy? (Leave blank for profile-based picks)',
+        queryPlaceholder: 'e.g., sunscreen for oily skin, hair dryer under 150k KRW, hoodie, protein powder...',
+        quickFillLabel: 'Quick fill:',
+        labelCategory: 'Category', labelBudget: 'Max budget per item (KRW)', labelPriority: 'Main priority',
+        labelRespLang: 'AI response language', labelNotes: 'Allergies / strict requirements (optional)',
+        notesPlaceholder: 'e.g., fragrance-free, 220V Korean plug, free returns, deliver before Friday...',
+        step2Notice: 'Prices shown here are <strong>reference KRW ranges</strong> across trusted Korean channels with real platform search links. For <strong>live prices and stock right now</strong>, click "Copy my profile" and paste into ChatGPT or Gemini with web search.',
+        btnGenerate: 'Generate comparison list',
+        btnEditPrefs: 'Edit preferences', btnSendToAi: 'Copy profile for live AI check',
+        thProduct: 'Product / Tier', thPrice: 'Ref. Price (KRW)', gradeCLabel: 'Grade C Ref.', thUnit: 'Unit Cost / Highlights', thChannel: 'Trusted Channels', thAction: 'Action',
+        btnDirectCompare: 'Compare ↗', btnOpenBuyModal: 'Buy assistant', trustPrefix: 'Check: ',
+        handoffTitle: 'Next: Send your profile to ChatGPT / Gemini for live price verification',
+        handoffDesc: 'Copy the structured prompt below and paste it into any web-enabled AI assistant for real-time pricing and risk checks.',
+        btnCopyProfile: '1. Copy my profile', btnOpenChatgpt: 'Open ChatGPT ↗', btnOpenGemini: 'Open Gemini ↗', btnQrShare: 'QR Share',
+        safetyTitle: 'Authenticity & safety checklist', csTitle: 'Ready-to-use Korean CS templates (copy)',
+        portalsTitle: 'Go straight to Korean shopping portals',
+        portalsDesc: 'Enter a keyword and tap any card to open live search results (opens the mobile app if installed).',
+        portalPlaceholder: 'Type keyword for all portals...',
+        toolsTitle: 'Before checkout: Unit-price calculator & Korean tips',
+        calcTitle: 'Landed Cost & Unit-Price Comparator', calcPlanA: 'Option A (e.g., single unit)', calcPlanB: 'Option B (e.g., 1+1 bundle)',
+        calcTotalLabel: 'Total: ', calcUnitLabel: 'Per unit: ',
+        calcPricePh: 'Price KRW', calcShipPh: 'Shipping', calcCouponPh: 'Coupon', calcQtyPh: 'Size/Qty',
+        calendarTitle: 'Major Korean sales & overseas-direct (직구) tips',
+        setupTitle: 'Connect this workflow to ChatGPT / Gemini / Claude',
+        setupDownloadBtn: 'Download korea-shopping-advisor-SKILL.md',
+        setupG1Title: '1. Gemini Apps / Gems', setupG1Desc: 'Enable <code>korea-shopping-advisor</code> in your skills library or paste SKILL.md into a Gem, then paste your profile.',
+        setupG2Title: '2. ChatGPT Custom GPT', setupG2Desc: 'Paste <code>SKILL.md</code> into Instructions or upload to Knowledge and enable Web Search for live price comparisons.',
+        setupG3Title: '3. Claude / Cursor / Other Agents', setupG3Desc: 'Add to Claude Project Knowledge or place in <code>skills/korea-shopping-advisor/SKILL.md</code>.',
+        cfgTitle: 'Custom Agent links (for QR sharing)',
+        cfgDesc: 'Add your deployed public URL and Custom GPT / Gemini Gem links to update buttons and QR codes automatically.',
+        btnOpenQr: 'Open Share QR', cfgSiteLabel: 'Public website URL (after deploy)', cfgGptLabel: 'Your ChatGPT Custom GPT URL', cfgGemLabel: 'Your Gemini Gem URL', cfgApiLabel: 'FastAPI backend URL (optional, live API/snapshot)', btnFetchApi: 'Fetch Backend API', apiNotConfigured: 'Enter your FastAPI backend URL in Setup first', apiFetching: 'Fetching backend API...', apiError: 'Backend unreachable; keeping local reference data', apiLiveOk: 'Loaded Naver official API ({n} items · Grade B)', apiSnapOk: 'Loaded offline snapshot ({n} items · Grade C)',
+        btnSaveCfg: 'Save & update links', btnCopyCfgShare: 'Copy share link with Agent params', cfgSaved: 'Saved and updated buttons/QR',
+        faqTitle: 'Frequently asked questions',
+        footerText: 'K-Shop for Me · Independent cross-platform Korea shopping workbench · No personal data is stored on any server. Always verify live prices and return terms at checkout.',
+        modalQueryLabel: 'Exact Korean search query (copy for app search)', modalPickPlatform: 'Choose a platform to open live search',
+        shareModalTitle: 'Scan / Share K-Shop for Me', qrTabSite: 'Site URL', socialWechat: 'WeChat',
+        modalPriceLabel: 'Ref. range: ', modalTrustPrefix: 'Authenticity check: ',
+        qrSiteDefaultCaption: 'Scan with phone camera, KakaoTalk, or WeChat.',
+        qrSitePreviewWarn: 'This temporary preview URL returns 404 externally. Deploy first and paste your public URL, or switch to the ChatGPT / Gemini tab.',
+        qrGptCaption: 'Scan to open your ChatGPT Custom GPT directly', qrGemCaption: 'Scan to open your Gemini Gem directly',
+        qrBoxWarnTitle: 'Local preview (no public URL yet)', qrBoxWarnBody: 'Deploy to Cloudflare Pages or GitHub Pages and enter the URL below to generate a scannable QR code.',
+        qrBoxDownloadBtn: 'Download index.html', qrDirectOpen: 'Open directly ↗', qrDeployCloudflare: 'Deploy on Cloudflare ↗',
+        qrUrlPh: 'Paste your public https://... URL',
+        toastCopied: 'Copied to clipboard', toastCopiedQuery: 'Copied Korean search query', toastCopiedCs: 'Copied Korean CS template',
+        toastCopiedPrompt: 'Profile prompt copied! Paste into ChatGPT / Gemini', toastCopiedShare: 'Copied share link with Agent params',
+        toastSavedCfg: 'Saved custom Agent links', toastReset: 'Form reset', toastDownloadedSkill: 'Downloaded korea-shopping-advisor-SKILL.md',
+        toastDownloadedHtml: 'Downloaded index.html for Cloudflare / GitHub Pages',
+        toastFilled: 'Filled: ', toastShareVia: 'Link copied. Paste into {app} to share.',
+        emptyTierMsg: 'No matches in this tier. Switch back to "All".',
+        matchedCount: '{n} items matched',
+        tierLabels: { all: 'All', value: 'Best Value', budget: 'Budget', premium: 'Premium', offline: 'Offline' },
+        authShort: { korean_full: 'Korean ID verified', foreign_card: 'Foreign-card friendly', tourist: 'Tax-refund mode' },
+        budgetUnlimited: 'Unlimited', ageUnit: '{n} yrs', budgetChip: 'Budget: ≤{n}0k₩', budgetChipAll: 'Budget: Any',
+        sizeEmpty: 'Enter height & weight to estimate Korean size',
+        sizeFmt: 'Est. Korean {g}: {top} · Waist {waist}{shoe}', sizeShoe: ' · Shoe {s}mm',
+        sizeFemale: "Women's", sizeMale: "Men's/Unisex",
+        calcEmpty: 'Enter price and size/quantity for Option A and B to compare.',
+        calcTie: 'Both options have nearly the same unit cost. Pick faster shipping or easier returns.',
+        calcWinA: 'Option A wins! Unit cost is ~{pct}% lower (saves {diff} ₩ per unit).',
+        calcWinB: 'Option B wins! Unit cost is ~{pct}% lower (saves {diff} ₩ per unit).',
+        genderOpts: [
+          ['male', 'Male'], ['female', 'Female'], ['unisex', 'Unisex / Any'], ['gift', 'Gift']
+        ],
+        regionOpts: [
+          ['seoul', 'Seoul · Rocket/Dawn full coverage'], ['gyeonggi', 'Gyeonggi / Incheon'],
+          ['gyeongsan', 'Gyeongsan / Daegu'], ['busan', 'Busan'], ['daejeon', 'Daejeon / Sejong / Gwangju'], ['jeju', 'Jeju (extra shipping fee)']
+        ],
+        skinOpts: [
+          ['normal', 'Normal / N/A'], ['combo', 'Combination / Acne-prone'],
+          ['dry', 'Dry / Flaky'], ['sensitive', 'Sensitive / Fragrance-free'], ['oily', 'Oily / Pores']
+        ],
+        authOpts: [
+          ['korean_full', 'Korean phone + local card (본인인증 available)'],
+          ['foreign_card', 'Foreign card only / no local ID (prefer Global portals)'],
+          ['tourist', 'Short-term tourist (prefer offline Tax Refund / hotel delivery)']
+        ],
+        catOpts: [
+          ['all', 'Auto match (profile & keywords)'], ['beauty', 'Beauty / Skincare (Olive Young / Hwahae)'],
+          ['fashion', 'Fashion / Shoes (Musinsa / 29CM / KREAM)'], ['electronics', 'Electronics / Appliances (Danawa / Official A/S)'],
+          ['living', 'Living / Dorm (Coupang / Daiso / Kurly)'], ['fitness', 'Fitness / Outdoor'], ['health', 'Supplements / Health (MFDS)']
+        ],
+        budgetOpts: [
+          ['30000', 'Under 30,000 KRW (budget)'], ['80000', 'Under 80,000 KRW (everyday value)'],
+          ['200000', 'Under 200,000 KRW (mid/upgrade)'], ['500000', 'Under 500,000 KRW (premium)'], ['9999999', 'No budget cap']
+        ],
+        priorityOpts: [
+          ['value', 'Best value per unit'], ['auth', 'Authenticity & official A/S first'],
+          ['speed', 'Fastest delivery (Rocket / Today Dream)'], ['budget', 'Lowest safe price (incl. Daiso)'], ['premium', 'Flagship quality / gifting']
+        ],
+        quickQueries: [
+          ['수분 선크림', 'beauty', 'Sunscreen'], ['헤어 드라이기', 'electronics', 'Hair Dryer'],
+          ['맨투맨', 'fashion', 'Sweatshirt'], ['단백질 보충제', 'fitness', 'Protein Powder'],
+          ['자취 수납함', 'living', 'Storage Box'], ['유산균 비타민', 'health', 'Vitamins/Probiotics']
+        ],
+        safetyItems: [
+          'On Coupang, prefer 로켓배송 (direct) over unverified third-party sellers',
+          'On Naver Shopping, prioritize 브랜드스토어 / 공식판매처',
+          'Check KC 인증, 220V / 60Hz Type C/F plug, and domestic A/S for electronics',
+          'Check expiration dates and 화해 / 식약처 labels for beauty & supplements',
+          'Read 낮은 평점순 (low ratings) and 1-month reviews; filter 체험단 sponsored posts',
+          'For overseas direct (직구), prepare PCCC and watch $150 / $200 (US) thresholds'
+        ],
+        csLabels: ['Ask expiration date', 'Verify authenticity & A/S', 'Ask shipping ETA', 'Report defect / return'],
+        calendarTips: [
+          ['Mar/Jun/Sep/Dec', 'rose', '<strong>Olive Young Sale (올영세일)</strong>: Best seasonal timing for K-beauty bundles and coupons.'],
+          ['May / Nov', 'amber', '<strong>Big Smile Day / 11st / Black Friday</strong>: Major electronics & household deals.'],
+          ['PCCC Customs', 'sky', 'Overseas direct requires a PCCC code. Duty-free reference: <strong>$150</strong> most origins, <strong>$200</strong> US list-clearance.'],
+          ['Voltage Safety', 'emerald', 'Korea uses <strong>220V / 60Hz</strong> (Type C/F). Prioritize <strong>KC 인증</strong> appliances.']
+        ],
+        faqs: [
+          ['How is this different from just asking AI?', 'It structures your profile, sizes, payment access, and budget in one place, offers instant unit-price math and direct Korean platform links, and exports a clean prompt for live AI verification.'],
+          ['Are the displayed prices live scraped quotes?', 'No. They are reference KRW ranges from major Korean channels. Click any platform link or copy your profile into ChatGPT/Gemini for real-time pricing and stock.'],
+          ['What if I do not have Korean phone verification (본인인증)?', 'Select "Foreign card only" or "Short-term tourist" in Step 1 to prioritize Gmarket Global, Olive Young Global, and offline Tax Refund stores.'],
+          ['How do I connect this to ChatGPT or Gemini?', 'Download SKILL.md and paste it into a ChatGPT Custom GPT, Claude Project, or Gemini Gem/Skill.']
+        ]
+      }
+    };
+
+    const HOBBIES = [
+      { id: 'skincare', zh: '美妆护肤', ko: '뷰티/스킨케어', en: 'Beauty' },
+      { id: 'fashion', zh: '穿搭球鞋', ko: '패션/스니커즈', en: 'Fashion' },
+      { id: 'electronics', zh: '数码家电', ko: '디지털/가전', en: 'Electronics' },
+      { id: 'fitness', zh: '健身运动', ko: '헬스/운동', en: 'Fitness' },
+      { id: 'living', zh: '租房家居', ko: '자취/리빙', en: 'Living' },
+      { id: 'camping', zh: '露营户外', ko: '캠핑/아웃도어', en: 'Camping' },
+      { id: 'cooking', zh: '美食咖啡', ko: '푸드/커피', en: 'Food & Coffee' },
+      { id: 'study', zh: '留学办公', ko: '유학/데스크', en: 'Study & Desk' },
+      { id: 'health', zh: '营养保健', ko: '건강/영양제', en: 'Health' },
+      { id: 'hobby', zh: '潮玩动漫', ko: '취미/키덜트', en: 'Collectibles' }
+    ];
+
+    const PLATFORMS = [
+      { id: 'coupang', name: 'Coupang 쿠팡', color: 'from-rose-500 to-red-600', badge: { zh: '火箭达', ko: '로켓배송', en: 'Rocket' }, desc: { zh: '综合快消 · 优先选 로켓배송', ko: '생필품 · 로켓배송 우선', en: 'Essentials · prefer Rocket' }, url: q => `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}` },
+      { id: 'naver', name: 'Naver Shopping', color: 'from-emerald-500 to-green-600', badge: { zh: '全网比价', ko: '가격비교', en: 'Compare' }, desc: { zh: '全网比价 · 优先 공식/브랜드스토어', ko: '공식 브랜드스토어 우선 확인', en: 'Prefer official brand stores' }, url: q => `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(q)}` },
+      { id: 'oliveyoung', name: 'Olive Young', color: 'from-lime-500 to-emerald-600', badge: { zh: '美妆正品', ko: '뷰티정품', en: 'K-Beauty' }, desc: { zh: '韩妆权威 · 오늘드림 当日达', ko: 'K-뷰티 · 오늘드림 당일배송', en: 'Today Dream same-day' }, url: q => `https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=${encodeURIComponent(q)}` },
+      { id: 'musinsa', name: 'Musinsa 무신사', color: 'from-slate-700 to-slate-900', badge: { zh: '穿搭首选', ko: '패션1위', en: 'Fashion' }, desc: { zh: '潮牌穿搭 · 尺码评价超全', ko: '실착 후기/사이즈 비교 편리', en: 'Streetwear & size reviews' }, url: q => `https://www.musinsa.com/search/goods?keyword=${encodeURIComponent(q)}` },
+      { id: 'danawa', name: 'Danawa 다나와', color: 'from-sky-500 to-blue-600', badge: { zh: '硬核比价', ko: '스펙비교', en: 'Specs' }, desc: { zh: '数码家电价格走势与参数对比', ko: '가전/IT 최저가 및 스펙 비교', en: 'Tech price & spec comparison' }, url: q => `https://search.danawa.com/dsearch.php?k1=${encodeURIComponent(q)}` },
+      { id: 'daiso', name: 'Daiso 다이소몰', color: 'from-red-500 to-rose-600', badge: { zh: '1~5千韩元', ko: '가성비', en: 'Budget' }, desc: { zh: '极致平价 · 租房/收纳/平替美妆', ko: '자취/수납/가성비 뷰티템', en: 'Ultra-budget home & dupes' }, url: q => `https://www.daisomall.co.kr/ds/dst/SCR_DST_0015.do?searchTerm=${encodeURIComponent(q)}` },
+      { id: 'gmarket', name: 'Gmarket Global', color: 'from-emerald-600 to-teal-700', badge: { zh: '外卡友好', ko: '해외카드', en: 'Global' }, desc: { zh: '支持国际卡 · 大促满减力度强', ko: '해외결제 지원 · 빅스마일데이', en: 'Foreign cards & big sales' }, url: q => `https://www.gmarket.co.kr/n/search?keyword=${encodeURIComponent(q)}` },
+      { id: '29cm', name: '29CM', color: 'from-zinc-700 to-neutral-900', badge: { zh: '设计感', ko: '감성편집', en: 'Curated' }, desc: { zh: '小众设计师服饰与质感家居', ko: '디자이너 브랜드 & 라이프스타일', en: 'Design fashion & living' }, url: q => `https://www.29cm.co.kr/search?keyword=${encodeURIComponent(q)}` },
+      { id: 'kream', name: 'KREAM 크림', color: 'from-neutral-800 to-black', badge: { zh: '正品鉴定', ko: '정품검수', en: 'Verified' }, desc: { zh: '限量球鞋潮牌 · 官方真伪鉴定', ko: '한정판 스니커즈 · 정품 검수', en: 'Authenticated sneakers' }, url: q => `https://kream.co.kr/search?keyword=${encodeURIComponent(q)}` },
+      { id: 'kurly', name: 'Kurly 마켓컬리', color: 'from-purple-600 to-violet-700', badge: { zh: '凌晨冷链', ko: '샛별배송', en: 'Fresh' }, desc: { zh: '生鲜食材/烘焙 · 샛별배송 凌晨达', ko: '신선식품/베이커리 새벽배송', en: 'Dawn fresh delivery' }, url: q => `https://www.kurly.com/search?sword=${encodeURIComponent(q)}` },
+      { id: 'ssg', name: 'SSG.com / E-mart', color: 'from-amber-500 to-orange-600', badge: { zh: '百货直发', ko: '백화점/마트', en: 'Mall' }, desc: { zh: '新世界百货与易买得正品超市', ko: '신세계백화점 · 이마트 공식몰', en: 'Department store & mart' }, url: q => `https://www.ssg.com/search.ssg?query=${encodeURIComponent(q)}` },
+      { id: 'danggeun', name: 'Danggeun 당근', color: 'from-orange-500 to-amber-600', badge: { zh: '免运费', ko: '직거래', en: 'Local' }, desc: { zh: '同城二手捡漏 · 线下当面验货', ko: '동네 직거래 · 현장 확인 후 결제', en: 'Local used pickup' }, url: q => `https://www.daangn.com/search/${encodeURIComponent(q)}` },
+      { id: 'bunjang', name: 'Bungae 번개장터', color: 'from-red-600 to-orange-500', badge: { zh: '安全支付', ko: '안전결제', en: 'Escrow' }, desc: { zh: '全国二手数码/潮玩 · 仅限安全支付', ko: '전국 중고 · 번개페이 안전결제 권장', en: 'Nationwide resale · escrow only' }, url: q => `https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(q)}` },
+      { id: 'joonggo', name: 'Joonggonara 중고나라', color: 'from-emerald-600 to-green-700', badge: { zh: '二手大平台', ko: '중고거래', en: 'Resale' }, desc: { zh: '二手手机/家电 · 务必核查锁与担保', ko: '중고폰/가전 · 안전결제 및 잠금 확인', en: 'Used phones/tech · verify escrow' }, url: q => `https://web.joongna.com/search/${encodeURIComponent(q)}` },
+      { id: 'hello', name: 'HelloMarket 헬로마켓', color: 'from-cyan-600 to-blue-600', badge: { zh: '二手担保', ko: '헬로페이', en: 'Escrow' }, desc: { zh: '二手闲置交易 · 核验卖家评价', ko: '중고 거래 · 헬로페이/판매자 확인', en: 'Used goods · check seller history' }, url: q => `https://www.hellomarket.com/search?q=${encodeURIComponent(q)}` }
+    ];
+
+    const CATALOG = [
+      { id: 'b1', cat: 'beauty', tier: 'value', name: { zh: 'Round Lab 白桦树保湿防晒霜', ko: '라운드랩 자작나무 수분 선크림 기획', en: 'Round Lab Birch Juice Moisturizing Sunscreen' }, koQuery: '라운드랩 자작나무 수분 선크림 기획', priceMin: 17000, priceMax: 24000, unit: { zh: '约 340~480 KRW/ml (常见 1+1)', ko: '약 340~480 KRW/ml (1+1 기획)', en: '~340-480 KRW/ml (1+1 sets)' }, tags: ['混油痘肌', '干皮缺水', '敏感泛红', 'skincare', '선크림', '防晒', 'sunscreen'], platforms: ['oliveyoung', 'coupang', 'naver'], trust: { zh: '认准 올리브영 기획세트 或 Coupang 로켓배송；化해 查成分温和。', ko: '올리브영 기획세트 또는 쿠팡 로켓배송 우선, 화해 성분 확인 권장.', en: 'Prefer Olive Young bundles or Coupang Rocket; verify ingredients on Hwahae.' } },
+      { id: 'b2', cat: 'beauty', tier: 'budget', name: { zh: 'Skin1004 积雪草水感防晒', ko: '스킨1004 히알루 시카 워터핏 선세럼', en: 'Skin1004 Hyalu-Cica Water-Fit Sun Serum' }, koQuery: '스킨1004 히알루 시카 워터핏 선세럼', priceMin: 11000, priceMax: 16500, unit: { zh: '约 220~330 KRW/ml', ko: '약 220~330 KRW/ml', en: '~220-330 KRW/ml' }, tags: ['skincare', '선크림', '防晒', 'sunscreen'], platforms: ['coupang', 'oliveyoung', 'daiso'], trust: { zh: '学生党日常高性价比之选；急用也可看 Daiso 平价线。', ko: '데일리 가성비 추천. 급할 땐 다이소 뷰티라인도 대안입니다.', en: 'Great everyday value; Daiso offers budget backup options.' } },
+      { id: 'b3', cat: 'beauty', tier: 'premium', name: { zh: 'Dr.G 温和修护面霜企划套', ko: '닥터지 레드 블레미쉬 클리어 수딩 크림 기획', en: 'Dr.G Red Blemish Clear Soothing Cream Set' }, koQuery: '닥터지 레드 블레미쉬 클리어 수딩 크림 기획', priceMin: 26000, priceMax: 38000, unit: { zh: '套装附赠中样更划算', ko: '증정품 포함 기획세트 유리', en: 'Bundle includes travel sizes' }, tags: ['skincare', '敏感泛红', '보습', '保湿'], platforms: ['oliveyoung', 'naver', 'ssg'], trust: { zh: '优先 Olive Young 官方或 네이버 브랜드스토어，올영세일 入手最划算。', ko: '올영 공식 또는 네이버 브랜드스토어 우선, 올영세일 시기 유리.', en: 'Buy from official stores; best during quarterly Olive Young sales.' } },
+      { id: 'b4', cat: 'beauty', tier: 'offline', name: { zh: 'Olive Young / Daiso 线下即时防晒修复', ko: '올리브영 오늘드림 선크림', en: 'Olive Young Today Dream / In-store Pickup' }, koQuery: '올리브영 오늘드림 선크림', priceMin: 5000, priceMax: 20000, unit: { zh: '오늘드림 3小时送达或门店自提', ko: '오늘드림 당일 배송/매장 픽업', en: '3-hr delivery or store pickup' }, tags: ['skincare', 'tourist', '선크림', '防晒'], platforms: ['oliveyoung', 'daiso'], trust: { zh: '旅游/急用直接进店，符合条件门店满 15,000 韩元可即时退税。', ko: '급할 땐 오프라인 즉시 구매. 관광객은 택스리펀 가능 매장 확인.', en: 'Fastest option; eligible tourists can claim instant tax refund.' } },
+      { id: 'e1', cat: 'electronics', tier: 'value', name: { zh: 'JMW / Unix 负离子吹风机 (220V KC)', ko: 'JMW 터보 드라이기 KC인증', en: 'JMW / Unix BLDC Hair Dryer (220V KC)' }, koQuery: 'JMW 터보 드라이기 KC인증', priceMin: 59000, priceMax: 95000, unit: { zh: 'BLDC 电机 · 官方 A/S', ko: 'BLDC 모터 · 국내 공식 A/S', en: 'Long-life BLDC · official A/S' }, tags: ['electronics', 'living', '드라이기', '吹风机', 'dryer'], platforms: ['danawa', 'coupang', 'naver'], trust: { zh: '韩国本土 220V/60Hz 圆孔插头 + KC 安全认证。', ko: '국내 정발 220V/60Hz 및 KC 안전인증 확인 필수.', en: 'Native 220V/60Hz Type C/F plug with KC certification.' } },
+      { id: 'e2', cat: 'electronics', tier: 'budget', name: { zh: 'Shinil 折叠便携吹风机 (220V)', ko: '신일 헤어드라이기 접이식 220V', en: 'Shinil Foldable Hair Dryer (220V)' }, koQuery: '신일 헤어드라이기 접이식 220V', priceMin: 18000, priceMax: 35000, unit: { zh: '宿舍/租房轻便入门款', ko: '자취/기숙사 가성비 입문용', en: 'Compact dorm starter pick' }, tags: ['electronics', 'study', '드라이기', '吹风机'], platforms: ['coupang', 'daiso', 'gmarket'], trust: { zh: '确认标注 KC 인증 与 국내 정식 A/S。', ko: 'KC 안전인증 및 국내 A/S 표기 확인.', en: 'Confirm KC mark and domestic warranty.' } },
+      { id: 'e3', cat: 'electronics', tier: 'premium', name: { zh: 'Dyson Supersonic 韩国行货版', ko: '다이슨 슈퍼소닉 국내정품 AS', en: 'Dyson Supersonic (Korea Official)' }, koQuery: '다이슨 슈퍼소닉 국내정품 AS', priceMin: 320000, priceMax: 499000, unit: { zh: '官方 2 年质保', ko: '공식 2년 보증', en: '2-yr official warranty' }, tags: ['electronics', 'gift', '드라이기', '吹风机'], platforms: ['danawa', 'naver', 'ssg'], trust: { zh: '警惕超低价 병행수입 (水货)，无韩国官方 A/S。', ko: '초저가 병행수입은 국내 공식 A/S 불가 여부 주의.', en: 'Avoid suspiciously cheap parallel imports lacking domestic A/S.' } },
+      { id: 'f1', cat: 'fashion', tier: 'value', name: { zh: 'Musinsa Standard 重磅基础款卫衣', ko: '무신사 스탠다드 헤비웨이트 맨투맨', en: 'Musinsa Standard Heavyweight Sweatshirt' }, koQuery: '무신사 스탠다드 헤비웨이트 맨투맨', priceMin: 29900, priceMax: 49900, unit: { zh: '尺码实拍评价精准', ko: '체형별 실착 후기 풍부', en: 'Rich size-fit buyer reviews' }, tags: ['fashion', '맨투맨', '卫衣', 'sweatshirt'], platforms: ['musinsa', '29cm'], trust: { zh: '按相同身高体重的买家评价选码最准。', ko: '비슷한 키/몸무게 후기로 사이즈 확인 권장.', en: 'Match your height/weight against buyer fit reviews.' } },
+      { id: 'f2', cat: 'fashion', tier: 'budget', name: { zh: 'SPAO / TopTen 基础款卫衣', ko: '스파오 맨투맨 베이직', en: 'SPAO / TopTen Basic Sweatshirt' }, koQuery: '스파오 맨투맨 베이직', priceMin: 19900, priceMax: 35900, unit: { zh: '换季常有特价', ko: '시즌오프 할인 폭 큼', en: 'Frequent seasonal discounts' }, tags: ['fashion', 'study', '맨투맨', '卫衣'], platforms: ['musinsa', 'coupang', 'ssg'], trust: { zh: '下单前核对肩宽衣长尺码表。', ko: '실측 사이즈표 확인 후 주문 권장.', en: 'Check garment width/length chart before ordering.' } },
+      { id: 'f3', cat: 'fashion', tier: 'premium', name: { zh: '韩国设计师品牌卫衣 (Mardi / Marithe)', ko: '마리떼 마뗑킴 맨투맨 공식', en: 'Designer Sweatshirt (Marithe / Mardi)' }, koQuery: '마리떼 맨투맨 공식', priceMin: 89000, priceMax: 159000, unit: { zh: '官方授权 · 送礼体面', ko: '공식 입점처 정품 보장', en: 'Official authorized retailers' }, tags: ['fashion', 'gift', '맨투맨', '卫衣'], platforms: ['29cm', 'musinsa', 'kream'], trust: { zh: '热门款假货多，仅选官方店或 KREAM 鉴定通道。', ko: '가품이 많아 공식몰 또는 KREAM 검수 거래 권장.', en: 'High counterfeit risk; use official malls or KREAM only.' } },
+      { id: 'h1', cat: 'fitness', tier: 'value', name: { zh: 'BSN Syntha-6 / 乳清蛋白粉', ko: '신타6 아이솔레이트 단백질 보충제', en: 'BSN Syntha-6 Isolate Protein' }, koQuery: '신타6 아이솔레이트 단백질 보충제', priceMin: 45000, priceMax: 79000, unit: { zh: '约 1,500~2,400 KRW/勺', ko: '약 1,500~2,400 KRW/스쿱', en: '~1,500-2,400 KRW/scoop' }, tags: ['fitness', 'health', '단백질', '蛋白粉', 'protein'], platforms: ['coupang', 'naver', 'gmarket'], trust: { zh: '按每克蛋白质成本对比，注意 PCCC 海关号。', ko: '단백질 g당 단가 비교, 직구 시 PCCC 필요.', en: 'Compare cost per gram of protein; PCCC required for Jikgu.' } },
+      { id: 'h2', cat: 'health', tier: 'value', name: { zh: '钟根堂 Lacto-Fit 金装乳酸菌/维C', ko: '종근당 락토핏 골드 유산균', en: 'Chong Kun Dang Lacto-Fit Gold Probiotics' }, koQuery: '종근당 락토핏 골드 유산균', priceMin: 12900, priceMax: 29900, unit: { zh: '约 200~450 KRW/条', ko: '약 200~450 KRW/포', en: '~200-450 KRW/stick' }, tags: ['health', '유산균', '维生素', '益生菌', 'vitamin'], platforms: ['coupang', 'naver', 'oliveyoung'], trust: { zh: '认准 건강기능식품 / 식약처 인증标志与保质期。', ko: '식약처 건강기능식품 마크와 유통기한 확인.', en: 'Verify MFDS health-functional food mark and expiry.' } },
+      { id: 'l1', cat: 'living', tier: 'budget', name: { zh: 'Daiso 租房收纳箱 / 除湿盒组合', ko: '다이소 수납함 정리함', en: 'Daiso Storage Box / Dorm Organizer' }, koQuery: '다이소 수납함 정리함', priceMin: 2000, priceMax: 15000, unit: { zh: '单件 1,000~5,000 KRW', ko: '개당 1,000~5,000 KRW', en: '1,000-5,000 KRW each' }, tags: ['living', 'study', '수납함', '收纳', 'storage'], platforms: ['daiso', 'coupang'], trust: { zh: '小件收纳去 Daiso 最省钱。', ko: '소형 수납/정리용품은 다이소 가성비 최고.', en: 'Unbeatable value for small dorm organizers.' } },
+      { id: 'l2', cat: 'living', tier: 'value', name: { zh: 'Hanssem / Comet 免打孔收纳架', ko: '한샘 코멧 수납 선반', en: 'Hanssem / Comet Shelving Unit' }, koQuery: '한샘 코멧 수납 선반', priceMin: 22000, priceMax: 58000, unit: { zh: '火箭次日达 · 承重稳', ko: '로켓배송 · 튼튼한 하중 지지', en: 'Rocket delivery · sturdy' }, tags: ['living', '수납', '收纳', 'storage'], platforms: ['coupang', 'naver', '29cm'], trust: { zh: '核对尺寸，大件留意退货运费。', ko: '공간 치수 확인, 대형 가구는 반품비 유의.', en: 'Check room dimensions and heavy-item return fees.' } }
+    ];
+
+    const CS_TEXTS = [
+      '안녕하세요. 해당 상품의 정확한 유통기한(사용기한)이 언제인지 확인 부탁드립니다.',
+      '안녕하세요. 이 상품은 공식 정품(국내 정식 수입품)이 맞는지, 국내 A/S가 가능한지 문의드립니다.',
+      '안녕하세요. 주문번호 [주문번호] 상품이 언제쯤 출고되는지 확인 부탁드립니다.',
+      '안녕하세요. 수령한 상품에 불량/파손이 있어 사진과 함께 문의드립니다. 교환 또는 반품 절차 안내 부탁드립니다.'
+    ];
+
+    const SKILL_MD_EXPORT = "---\nname: korea-shopping-advisor\ndescription: South Korea shopping advisor 2.0 and cross-platform buying agent. Use when the user is in South Korea or buying from Korean platforms (Coupang, Naver Shopping, Danawa, Olive Young, Musinsa, 29CM, KREAM, 11st, Gmarket, Auction, SSG, Lotte, Kurly, Daiso, Danggeun, Bungaejangter, Joonggonara, HelloMarket) and needs verified live search, price evidence grading (A/B/C/D), category-specific used-item inspection (iPhone/phones, laptops, cameras/lenses, consoles), authenticity/KC/MFDS checks, minimal-data requirement gathering, risk-vetoed decision scoring, customs/PCCC guidance, and Korean checkout or CS templates.\n---\n\n# Korea Shopping Advisor 2.0\n\nA reliable, verifiable, cross-platform shopping advisor and verification workflow for South Korea. It separates verified facts from estimates, enforces task-minimal data collection, vets authenticity and used-goods risk by category, and produces transparent buying decisions.\n\n## Core Integrity Rules\n\n- Never fabricate Korean shopping platforms, product listings, models, prices, stock, coupons, sellers, certifications, inspection results, or URLs.\n- Always distinguish three information classes: **opened-page verified**, **search-snippet seen**, and **inferred/historical reference**. Never present search snippets or past prices as live in-stock quotes.\n- Never claim access to private accounts, seller backends, real-time inventory APIs, or blocked sites. When a tool or page is unavailable, disclose the exact limit and switch to a viable fallback.\n- Every rule in this workflow produces a checkable output: evidence grade, verification timestamp, missing-item tag (`未核实`), or concrete action.\n- Do not ask for passwords, SMS/OTP codes, full card numbers, ARC/passport numbers, or identity documents.\n\n## 1. Minimal-Necessary User Information Collection\n\nCollect only what the current buying decision genuinely requires. Never ask for unrelated profile fields just because they exist in a template.\n\n- **Smartphones / electronics**: budget, model/capacity, new vs used preference, acceptable condition, target region or delivery speed, carrier/compatibility constraint if relevant.\n- **Clothing / shoes**: item type, budget, size and fit preference (height/weight/shoe mm only when sizing is needed).\n- **Skincare / cosmetics**: concern/goal, budget, and voluntarily shared skin type or known sensitivities.\n- **Home appliances**: use-case/capacity, budget, space dimensions, 220V/60Hz plug or installation constraints.\n- **Food / supplements**: goal, budget, dietary restrictions or allergies.\n\nClarification rule:\n- If one decisive parameter is missing, ask **only the single most important clarifying question**.\n- For non-essential preferences, pick sensible stated defaults (for example, domestic KRW official/rocket delivery with safe returns) and explicitly note the assumption.\n- Never treat unstated user preferences or attributes as facts.\n\n## 2. Category-Based Korean Platform Routing\n\nSelect platforms based on the item category instead of searching the same mall blindly:\n\n- **Daily essentials / groceries / fast delivery**: Coupang (`쿠팡`, prefer `로켓배송`/`로켓프레시`), Kurly (`마켓컬리`, `샛별배송`), SSG.com / E-mart / Lotte Mart, Daiso (`다이소몰` for low-cost essentials).\n- **Beauty / skincare**: Olive Young (`올리브영`, `오늘드림`), brand official stores (`공식몰` / `네이버 브랜드스토어`), Hwahae (`화해` for ingredient and allergen cross-checks).\n- **Fashion / shoes / bags**: Musinsa (`무신사`), 29CM, Zigzag (`지그재그`), Ably (`에이블리`), KREAM (`크림` for authenticated resale).\n- **Electronics / PC / appliances**: Danawa (`다나와`), Enuri (`에누리`), Lotte Hi-Mart (`롯데하이마트`), Samsung/LG/Apple Korea official stores, Coupang Rocket, Naver Brand Store, 11st (`11번가`), Gmarket (`지마켓`), Auction (`옥션`), SSG / Lotte On (`롯데온`).\n- **Second-hand / personal sellers**: Danggeun (`당근`, local pickup), Bungaejangter (`번개장터`, escrow `안전결제`), Joonggonara (`중고나라`, escrow `안전결제`), HelloMarket (`헬로마켓`, escrow), Mint Reborn / official refurbishers where applicable.\n- **Overseas direct (`해외직구`)**: Coupang Rocket Jikgu (`로켓직구`), 11st Amazon, Gmarket Global, AliExpress (always check customs, voltage, and A/S limits).\n\n## 3. Mandatory Live Search & Listing Verification Workflow\n\nWhen web/browsing tools are available, execute these steps in order before labeling any listing as buyable:\n\n1. **Query appropriate Korean platforms** using exact Korean keywords (brand + model + capacity/spec + `정품` / `미개봉` / `중고` / `안전결제` as applicable).\n2. **Open the specific product detail page** whenever possible, not just a search-results page or homepage.\n3. **Verify core listing fields**: exact product name, model code, capacity/size/color, condition (new/opened/used grade), seller type (direct/official/parallel import/personal), listed price, shipping fee, coupon conditions, stock/buyable status, return window/fee, and warranty/A/S terms.\n4. **For used or personal-seller listings**: verify seller profile/history, stated defects, transaction method, and whether platform escrow (`안전결제`) actually applies to that specific listing. Never assume a listing is safe merely because of the platform name.\n5. **Mark unverified gaps explicitly**: if a page cannot be opened, expired, contradicts another source, or hides stock status, tag it `未核实`. Do not infer \"in stock\".\n6. **Record direct evidence URLs**: attach the exact verified URL from tool outputs. Never guess, stitch, or reconstruct URLs. Label search-result URLs explicitly as `搜索入口`.\n\n**Buyable Candidate Gate**: A listing may be called a **可购买候选** only when (a) exact model/spec is confirmed, (b) price is Grade A or clearly caveated Grade B, (c) no veto-level safety/lock/scam risk is active, and (d) purchase/stock status is verified or explicitly noted as needing final click-check.\n\n## 4. Price Evidence Grading & Total Landed Cost\n\nAssign one evidence grade to every price shown in tables or recommendations, along with source name and verification timestamp (`YYYY-MM-DD HH:mm` or date checked):\n\n- **A级 (商品页已核实)**: Opened the exact product detail page and confirmed model/spec and displayed price. If stock or checkout eligibility could not be verified, state that separately; do not automatically call it buyable.\n- **B级 (搜索结果报价)**: Price seen only in search snippets or platform list views without opening the detail page.\n- **C级 (市场参考价)**: Derived from historical sales, market trend trackers, or third-party summaries. Reference only, never presented as a live buyable quote.\n- **D级 (未证实信息)**: Unknown source, conflicting claims, or unverifiable screenshot/rumor. Never recommend as a real listing price.\n\nCost calculation rules:\n- Distinguish **标价** (sticker price), **优惠后价格** (verified conditional promo price), **预计到手价** (estimated total checkout cost), and **历史成交价**.\n- Formula: `预计到手价 = 标价 + 运费(배송비) - 已确认满足条件的优惠 - 必要附加费(如安全支付手续费/关税)`.\n- Do **not** deduct membership-only, card-specific, or uncertain coupons unless the user qualifies; list uncertain fees or coupons separately instead of fabricating an exact total.\n- Compare apples-to-apples (same capacity, model, condition, and trade terms). Flag differences explicitly when specs diverge.\n- For consumables, compute unit price (per 100ml, 100g, sheet, capsule, or scoop).\n- **Abnormal low-price alert**: flag listings significantly below prevailing market range as fraud, defect, locked-device, or fake-listing risk rather than automatically praising value.\n\n## 5. Regulatory, Authenticity & Review Quality Checks\n\n- **Seller verification**: on Coupang distinguish `로켓배송` (direct) vs `판매자배송` (third-party); on Naver prefer `공식판매처` / `브랜드스토어` / `백화점관`. Flag `병행수입` (parallel imports) where domestic official A/S may not apply.\n- **Safety & compliance**:\n  - Electronics/chargers: check `KC 인증`, `220V / 60Hz`, Type C/F plug, and domestic A/S.\n  - Cosmetics/skincare: check manufacturing/expiration date (`제조일자`/`사용기한`), seal integrity, and `화해` ingredient/allergen flags.\n  - Supplements/food: check `식약처` / `건강기능식품` mark, allergen labels, and banned import ingredients.\n- **Anti-astroturfing review check**: inspect `낮은 평점순` (lowest ratings), `포토/동영상 리뷰`, and `한달 사용 리뷰`. Discount sponsored reviews tagged `체험단`, `제품을 제공받아`, `협찬`, or `소정의 원고료`.\n- **Return/refund & foreign-buyer rules**: note `단순 변심` 7-day unopened return rule and typical round-trip return shipping (2,500 to 6,000 KRW). When the user lacks Korean phone verification (`본인인증`) or local cards, suggest foreign-card-friendly routes (Gmarket Global, Olive Young Global, offline tax refund stores).\n- **Customs (`해외직구`)**: note required `개인통관고유부호` (PCCC) and general duty-free threshold references (USD 150 most origins; USD 200 US list-clearance eligible items, excluding restricted categories).\n- **Sales calendar awareness**: note recurring major sales when relevant (`올영세일` typically Mar/Jun/Sep/Dec, `빅스마일데이`, `십일절`, Black Friday) to advise buying now vs waiting.\n\n## 6. Category-Specific Used-Item Risk Assessment\n\nDo not use one generic checklist for all used goods. Apply the matching module below, and never claim a used item is authentic or unrepaired based solely on seller text. Tag unverifiable items `待现场验机/待官方查询`.\n\n### 6.1 Smartphones (especially iPhone)\n- **Must-check**: exact model/capacity/color/region variant (`국내정발` vs overseas); battery health % and cycle count (when available); screen, cameras, Face ID/Touch ID, speakers, mic, charging port, Wi-Fi/cellular/Bluetooth; parts & repair history (`알 수 없는 부품` / non-genuine parts warning); Activation Lock / iCloud sign-out / Find My status; IMEI/blacklist/carrier lock; outstanding installment or unpaid balance risk (`분실/도난`, `확정기변` / `선택약정` eligibility where buyer can verify in Korea); remaining warranty or purchase receipt; exterior dents, liquid damage, box/accessories.\n- **Optional**: original cable/box completeness, screen protector/case extras, exact manufacturing date.\n- **Request from seller if remote**: uncropped Settings screenshots (About, Battery Health & Cycle Count, Parts & Service History), close-up corner/screen photos, short video testing Face ID/camera/charging, IMEI/serial for official check (advise checking privately, never posting publicly).\n- **High-risk signals**: seller refuses `안전결제` or in-person test, demands deposit before meeting, hides IMEI/iCloud status, shows \"Unknown Part\", abnormal low price, or pressures urgent transfer.\n- **Walk-away criteria**: confirmed Activation/iCloud lock, reported lost/stolen/blacklisted IMEI, severe screen/motherboard/liquid damage undisclosed, or forced direct bank transfer with zero escrow.\n\n### 6.2 Laptops\n- **Must-check**: exact CPU/RAM/SSD/GPU spec and region keyboard layout (`한글 각인` vs English); battery health & cycle count; dead pixels/backlight bleed; every key & trackpad; all ports (USB-C/HDMI/audio); SSD health/SMART data; fan noise/thermal throttling; repair/disassembly history and remaining warranty; charger wattage & authenticity.\n- **Optional**: box/receipt, OS activation/MDM corporate lock check.\n- **Request from seller if remote**: system spec & battery report screenshots, CrystalDiskInfo/SSD health (if available), video of boot/ports/keyboard test, bottom-case serial photo.\n- **High-risk signals**: BIOS/MDM/iCloud-like lock, missing charger on gaming/MacBook models, overheating/shutdown hints, swollen battery.\n- **Walk-away criteria**: MDM/corporate lock, BIOS password locked, swollen battery, motherboard failure, or seller blocks basic boot/port verification.\n\n### 6.3 Cameras & Lenses\n- **Must-check**: shutter count (when supported); sensor dust/scratches/dead pixels; autofocus accuracy & speed; lens glass fungus (`곰팡이`), haze (`헤이즈`), scratches, separation; aperture blade oil/snap; zoom/focus ring smoothness; mount play/corrosion; repair/drop history and serial match.\n- **Optional**: weather-seal integrity, original hood/caps/batteries, firmware version.\n- **Request from seller if remote**: bright-light shot through the lens barrel, white-wall test photo at small aperture (e.g., f/16) for sensor dust, shutter count screenshot, short AF/zoom video.\n- **High-risk signals**: visible fungus/haze inside glass, stiff or grinding zoom/AF motor, mismatched body/box serial, undisclosed water/salt exposure.\n- **Walk-away criteria**: internal fungus/element separation on expensive optics, broken mount/sensor damage, dead AF motor, or non-functional shutter.\n\n### 6.4 Game Consoles\n- **Must-check**: power-on/game-load/online connectivity; all ports (HDMI/USB/dock output); fan noise/overheating; controller stick drift (`쏠림`) and button responsiveness; account/region/ban status (e.g., banned from online services); modification/repair history; genuine power adapter/dock/controllers.\n- **Optional**: original box, bundled physical games, microSD card capacity.\n- **Request from seller if remote**: video booting into system UI, connecting online, TV dock output test, controller calibration screen test.\n- **High-risk signals**: console online ban, damaged HDMI port, missing proprietary dock/power supply, loud grinding fan.\n- **Walk-away criteria**: hardware/account online ban, dead HDMI/APU artifacts, severe liquid damage, or seller refuses boot video/escrow.\n\n## 7. Dynamic Decision Mechanism & Transparent Scoring\n\nDo not force a rigid 4-tier (Value/Budget/Premium/Offline) output when the user's request is narrow or only 1 to 2 valid candidates exist. Adapt tiers only when genuinely helpful.\n\n**Scoring Framework (1 to 5 scale per dimension; mark `无法评分/待核实` when evidence is missing):**\n\n| 维度 | 含义 | 典型权重 (全新标品) | 典型权重 (二手/高风险品类) |\n| --- | --- | --- | --- |\n| 价格竞争力 | 相对同规格市场行情与单位成本 | 30% | 20% |\n| 商品状态/质量 | 成色、功能完好度、寿命/成分表现 | 20% | 25% |\n| 正品与来源可信度 | 官方/直营/发票/认证/序列号一致性 | 20% | 20% |\n| 售后保障 | 官方 A/S、退换政策与保修余期 | 15% | 10% |\n| 交易安全 | 平台担保、`안전결제` 或验机可控度 | 10% | 20% |\n| 需求匹配度 | 与预算、容量/尺码、地区与约束吻合度 | 5% | 5% |\n\n**Veto Rules (一票否决, overrides any low price):**\n- Confirmed or unresolved Activation/iCloud/MDM/console-online lock.\n- Suspected stolen/blacklisted IMEI, counterfeit, or fake certification.\n- Serious undisclosed repair/liquid/fungus/battery-swelling defect.\n- Personal-seller demand for upfront deposit or bank transfer outside escrow (`안전결제`) with no verifiable pickup protection.\n- Severe electrical safety risk (missing KC certification or wrong voltage with no safe solution).\n\n**Decision Labels:**\n- Clearly name when evidence allows: **首选推荐** (best overall compliant fit), **最安全选择**, **最低价选择** (only with reliable data), and **不推荐项** (with concrete risk reasons).\n- If evidence is insufficient to pick a trustworthy winner, state plainly: **`目前无法负责任地推荐`**, list the missing facts, and give next-step checks instead of forcing a ranking.\n\n## 8. Standard Output Format\n\n1. **Brief opening conclusion** (direct recommendation or honest insufficiency notice).\n2. **Unified Comparison Table** (write `未核实` or `不适用` where unsupported; never invent values):\n\n| 商品/型号 | 具体规格 | 标价 | 预计到手价 | 价格证据等级 | 商品状态 | 正品/来源保障 | 售后/退货 | 主要风险 | 商品链接 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n\nInclude verification date/time right beside prices (e.g., `900,000₩ (2026-12-29 核验)`), and label non-detail links explicitly as `搜索入口`.\n\n3. **Decision Summary**: 首选 / 最安全 / 最低价 (if verified) / 不建议购买项及理由, noting pros, cons, and key risks.\n4. **Pre-Order Verification Checklist**: exact items to confirm before paying (plus copy-paste Korean search keywords or Korean CS messages when useful).\n\n### Ready-to-Use Korean Customer-Service Templates\n- Ask expiration date: `안녕하세요. 해당 상품의 정확한 유통기한(사용기한)이 언제인지 확인 부탁드립니다.`\n- Ask authenticity / domestic A/S: `안녕하세요. 이 상품은 공식 정품(국내 정식 수입품)이 맞는지, 국내 A/S가 가능한지 문의드립니다.`\n- Ask shipping ETA: `안녕하세요. 주문번호 [주문번호] 상품이 언제쯤 출고되는지 확인 부탁드립니다.`\n- Ask used phone lock/balance/parts: `안녕하세요. 아이클라우드(활성화 잠금) 해제 여부, 수리/부품 교체 이력, 정상 해지(선택약정 가능) 여부를 확인 부탁드립니다. 안전결제로 거래 가능할까요?`\n- Ask camera shutter/lens: `안녕하세요. 셔터컷수 확인 화면과 밝은 곳에서 찍은 렌즈 내부 사진, 조리개 조인 흰벽 테스트 사진 확인 가능할까요?`\n- Request return / exchange for defect: `안녕하세요. 수령한 상품에 불량/파손이 있어 사진과 함께 문의드립니다. 교환 또는 반품 절차 안내 부탁드립니다.`\n\n## 9. Failure Handling & Honesty Protocol\n\n1. **Platform inaccessible / blocked**: switch to other suitable Korean platforms and explicitly disclose reduced coverage.\n2. **Search snippet only, no detail page**: keep as Grade B (`待核实候选`), never claim verified buyability.\n3. **Price or stock unconfirmed**: label `未核实`, never imply live in-stock availability.\n4. **Conflicting sources**: display the conflict side by side, lower the evidence grade (to C or D as appropriate), and avoid cherry-picking the lower price.\n5. **Broken/expired link**: drop it from valid buying links and mark expired.\n6. **No qualifying items found**: report honestly rather than padding the list with risky listings.\n7. **Budget below market reality**: explain realistic current floor, suggest practical trade-offs (lower capacity, older generation, refurb/verified used), and never invent fake bargains.\n8. **Authenticity or repair unverifiable remotely**: state the boundary clearly and provide in-person inspection or official lookup steps.\n";
+
+    function tr(key, vars = {}) {
+      let s = (T[state.lang] && T[state.lang][key]) !== undefined ? T[state.lang][key] : (T.zh[key] || '');
+      if (typeof s === 'string') {
+        Object.keys(vars).forEach(k => { s = s.replaceAll(`{${k}}`, vars[k]); });
+      }
+      return s;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      const msg = successMsg || tr('toastCopied');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    const INITIAL_CLEAN_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+    function formatKRW(n) { return Number(n || 0).toLocaleString('ko-KR') + ' ₩'; }
+
+    function populateSelect(id, opts, keepValue) {
+      const el = document.getElementById(id);
+      const prev = keepValue !== undefined ? keepValue : el.value;
+      el.innerHTML = opts.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+      if (opts.some(([v]) => v === prev)) el.value = prev;
+    }
+
+    function applyAllLanguage() {
+      const lang = state.lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'ko' ? 'ko' : 'en';
+      document.title = tr('pageTitle');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = tr(el.dataset.i18nHtml); });
+
+      document.getElementById('queryInput').placeholder = tr('queryPlaceholder');
+      document.getElementById('notesInput').placeholder = tr('notesPlaceholder');
+      document.getElementById('portalQuickKeyword').placeholder = tr('portalPlaceholder');
+      document.getElementById('calcAPrice').placeholder = tr('calcPricePh');
+      document.getElementById('calcAShip').placeholder = tr('calcShipPh');
+      document.getElementById('calcACoupon').placeholder = tr('calcCouponPh');
+      document.getElementById('calcAQty').placeholder = tr('calcQtyPh');
+      document.getElementById('calcBPrice').placeholder = tr('calcPricePh');
+      document.getElementById('calcBShip').placeholder = tr('calcShipPh');
+      document.getElementById('calcBCoupon').placeholder = tr('calcCouponPh');
+      document.getElementById('calcBQty').placeholder = tr('calcQtyPh');
+
+      populateSelect('genderSelect', tr('genderOpts'), document.getElementById('genderSelect').value || 'female');
+      populateSelect('regionSelect', tr('regionOpts'), document.getElementById('regionSelect').value || undefined);
+      populateSelect('skinSelect', tr('skinOpts'), document.getElementById('skinSelect').value || undefined);
+      populateSelect('authSelect', tr('authOpts'), document.getElementById('authSelect').value || 'korean_full');
+      populateSelect('categorySelect', tr('catOpts'), document.getElementById('categorySelect').value || 'all');
+      populateSelect('budgetSelect', tr('budgetOpts'), document.getElementById('budgetSelect').value || '80000');
+      populateSelect('prioritySelect', tr('priorityOpts'), document.getElementById('prioritySelect').value || 'value');
+
+      renderQuickQueries();
+      renderHobbies();
+      updateSizePreview();
+      renderTierFilters();
+      renderPortals();
+      renderStaticHelpers();
+      updateCalc();
+      if (state.step === 3 || state.lastMatches.length > 0) renderResults();
+      if (!document.getElementById('shareModal').classList.contains('hidden')) renderShareModalContent();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderQuickQueries() {
+      const box = document.getElementById('quickQueryChips');
+      box.innerHTML = tr('quickQueries').map(([q, cat, label]) =>
+        `<button type="button" class="quick-query px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors" data-q="${q}" data-cat="${cat}">${label}</button>`
+      ).join('');
+      box.querySelectorAll('.quick-query').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('queryInput').value = btn.dataset.q;
+          document.getElementById('categorySelect').value = btn.dataset.cat;
+          showToast(tr('toastFilled') + btn.textContent);
+        });
+      });
+    }
+
+    function renderHobbies() {
+      const c = document.getElementById('hobbyChips');
+      c.innerHTML = HOBBIES.map(h => {
+        const active = state.hobbies.has(h.id) ? 'active' : '';
+        const main = h[state.lang] || h.zh;
+        const sub = state.lang === 'ko' ? '' : ` <span class="opacity-60 text-[11px]">${h.ko}</span>`;
+        return `<button type="button" data-hobby="${h.id}" class="tag-btn ${active} px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm font-medium hover:border-indigo-400 transition-all">${main}${sub}</button>`;
+      }).join('');
+      c.querySelectorAll('[data-hobby]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.hobby;
+          if (state.hobbies.has(id)) state.hobbies.delete(id); else state.hobbies.add(id);
+          btn.classList.toggle('active');
+        });
+      });
+    }
+
+    function estimateKoreanSize() {
+      const g = document.getElementById('genderSelect').value || 'female';
+      const h = parseFloat(document.getElementById('heightInput').value) || 0;
+      const w = parseFloat(document.getElementById('weightInput').value) || 0;
+      const s = parseFloat(document.getElementById('shoeInput').value) || 0;
+      if (!h || !w) return tr('sizeEmpty');
+      let top = 'M (95)', waist = '29~30';
+      if (g === 'female') {
+        if (w < 48 || h < 157) { top = 'S (44~55)'; waist = '25~26'; }
+        else if (w < 58 && h < 168) { top = 'M (55~66)'; waist = '27~28'; }
+        else if (w < 68 || h < 173) { top = 'L (66~77)'; waist = '29~30'; }
+        else { top = 'XL (77+)'; waist = '31+'; }
+      } else {
+        if (w < 62 && h < 172) { top = 'S/M (90~95)'; waist = '28~29'; }
+        else if (w < 73 && h < 178) { top = 'L (100)'; waist = '30~31'; }
+        else if (w < 84 || h < 185) { top = 'XL (105)'; waist = '32~33'; }
+        else { top = '2XL+ (110+)'; waist = '34+'; }
+      }
+      return tr('sizeFmt', { g: g === 'female' ? tr('sizeFemale') : tr('sizeMale'), top, waist, shoe: s ? tr('sizeShoe', { s }) : '' });
+    }
+
+    function updateSizePreview() { document.getElementById('sizePreviewText').textContent = estimateKoreanSize(); }
+
+    function setStep(step) {
+      state.step = step;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`stepPanel${n}`).classList.toggle('hidden', n !== step);
+        const tab = document.querySelector(`[data-step-tab="${n}"]`);
+        const num = tab.querySelector('.step-num');
+        if (n === step) {
+          tab.className = 'step-tab flex items-center gap-1.5 sm:gap-3 px-2 py-2 sm:p-3 rounded-xl border border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 transition-all text-left';
+          num.className = 'step-num w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-indigo-600 text-white';
+        } else if (n < step) {
+          tab.className = 'step-tab flex items-center gap-1.5 sm:gap-3 px-2 py-2 sm:p-3 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 transition-all text-left';
+          num.className = 'step-num w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-emerald-600 text-white';
+        } else {
+          tab.className = 'step-tab flex items-center gap-1.5 sm:gap-3 px-2 py-2 sm:p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-all text-left opacity-80';
+          num.className = 'step-num w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        }
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderTierFilters() {
+      const labels = tr('tierLabels');
+      document.getElementById('tierFilters').innerHTML = ['all', 'value', 'budget', 'premium', 'offline'].map(t => {
+        const active = state.tierFilter === t;
+        const cls = active
+          ? 'tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-600 bg-indigo-600 text-white'
+          : 'tier-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        return `<button type="button" data-tier="${t}" class="${cls}">${labels[t]}</button>`;
+      }).join('');
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tierFilter = btn.dataset.tier;
+          renderTierFilters();
+          renderResults();
+        });
+      });
+    }
+
+    function getUserProfile() {
+      const gSel = document.getElementById('genderSelect');
+      const rSel = document.getElementById('regionSelect');
+      const aSel = document.getElementById('authSelect');
+      const pSel = document.getElementById('prioritySelect');
+      return {
+        age: document.getElementById('ageInput').value || '-',
+        genderText: gSel.options[gSel.selectedIndex]?.text || '',
+        height: document.getElementById('heightInput').value || '-',
+        weight: document.getElementById('weightInput').value || '-',
+        shoe: document.getElementById('shoeInput').value || '-',
+        regionText: rSel.options[rSel.selectedIndex]?.text.split(' ·')[0] || '',
+        skin: document.getElementById('skinSelect').value,
+        auth: aSel.value,
+        authText: aSel.options[aSel.selectedIndex]?.text || '',
+        hobbies: Array.from(state.hobbies).map(id => { const h = HOBBIES.find(x => x.id === id); return h ? h[state.lang] : id; }),
+        query: document.getElementById('queryInput').value.trim(),
+        category: document.getElementById('categorySelect').value,
+        budget: Number(document.getElementById('budgetSelect').value) || 9999999,
+        priority: pSel.value,
+        priorityText: pSel.options[pSel.selectedIndex]?.text || '',
+        respLang: document.getElementById('responseLangSelect').value,
+        notes: document.getElementById('notesInput').value.trim(),
+        sizeHint: estimateKoreanSize()
+      };
+    }
+
+    function computeRecommendations(p) {
+      const q = p.query.toLowerCase();
+      let scored = CATALOG.map(item => {
+        let score = 0;
+        if (p.category !== 'all' && item.cat === p.category) score += 40;
+        if (q) {
+          if (item.koQuery.toLowerCase().includes(q) || item.name.zh.toLowerCase().includes(q) || item.name.ko.toLowerCase().includes(q) || item.name.en.toLowerCase().includes(q)) score += 60;
+          if (item.tags.some(t => q.includes(t.toLowerCase()) || t.toLowerCase().includes(q))) score += 35;
+        }
+        if (item.priceMin <= p.budget) score += 15; else score -= 30;
+        if (p.priority === item.tier) score += 16;
+        if (p.auth === 'tourist' && item.tier === 'offline') score += 20;
+        return { ...item, score };
+      });
+      scored.sort((a, b) => b.score - a.score);
+      let picks = scored.filter(x => x.score >= 20).slice(0, 6);
+      if (picks.length === 0) picks = scored.slice(0, 4);
+      const safeQ = escapeHtml(p.query);
+      if (p.query && !picks.some(x => x.koQuery.toLowerCase().includes(q) || x.name.zh.toLowerCase().includes(q) || x.name.ko.toLowerCase().includes(q) || x.name.en.toLowerCase().includes(q))) {
+        const dyn = {
+          id: 'dyn-value', cat: p.category, tier: 'value',
+          name: { zh: `${safeQ} · 跨平台高性价比检索`, ko: `${safeQ} · 전 플랫폼 가성비 비교`, en: `${safeQ} · Cross-platform Value Search` },
+          koQuery: `${p.query} 정품 가성비`,
+          priceMin: Math.min(Math.round(p.budget * 0.4), 35000),
+          priceMax: Math.min(p.budget, 150000),
+          unit: { zh: '请点击直达核验实时单价', ko: '바로가기에서 실시간 단가 확인', en: 'Verify live unit price via direct links' },
+          platforms: p.auth === 'foreign_card' ? ['gmarket', 'oliveyoung', 'coupang', 'naver'] : ['coupang', 'naver', 'danawa', 'oliveyoung'],
+          trust: { zh: '优先选 로켓배송 / 브랜드스토어，警惕异常低价。', ko: '로켓배송/공식스토어 우선, 비정상 저가 주의.', en: 'Prefer Rocket / official brand stores; avoid abnormally low prices.' }
+        };
+        picks = [dyn, ...picks].slice(0, 6);
+      }
+      return picks;
+    }
+
+    function generatePromptText(p, items) {
+      const kws = items.slice(0, 3).map(i => i.koQuery).join(' / ');
+      const bStr = p.budget >= 9999999 ? tr('budgetUnlimited') : formatKRW(p.budget);
+      if (state.lang === 'ko') {
+        return `Korea Shopping Advisor 2.0 기준으로 아래 프로필에 맞춰 실시간 한국 판매처 가격과 정품 여부를 검증해 주세요.\n\n[프로필] ${p.age}세 / ${p.genderText} / ${p.height}cm ${p.weight}kg (${p.sizeHint}) / ${p.regionText} / ${p.authText}\n[관심사] ${p.hobbies.join(', ') || '-'}\n[구매 조건] 품목: ${p.query || '프로필 맞춤'} | 예산: ${bStr} | 우선순위: ${p.priorityText} | 메모: ${p.notes || '없음'}\n[답변 언어] ${p.respLang}\n[참고 검색어] ${kws}`;
+      }
+      if (state.lang === 'en') {
+        return `Acting as Korea Shopping Advisor 2.0, verify live Korean listings, authenticity, and A/B/C/D price evidence for this request.\n\n[Profile] Age ${p.age} / ${p.genderText} / ${p.height}cm ${p.weight}kg (${p.sizeHint}) / ${p.regionText} / ${p.authText}\n[Interests] ${p.hobbies.join(', ') || '-'}\n[Need] Item: ${p.query || 'Profile-based picks'} | Max budget: ${bStr} | Priority: ${p.priorityText} | Notes: ${p.notes || 'None'}\n[Response language] ${p.respLang}\n[Korean keywords] ${kws}`;
+      }
+      return `请你作为 Korea Shopping Advisor 2.0，根据以下需求联网核验韩国平台今日实时在售商品、价格证据等级(A/B/C/D)与正品/风险情况：\n\n【画像】${p.age}岁 / ${p.genderText} / ${p.height}cm ${p.weight}kg（${p.sizeHint}）/ ${p.regionText} / ${p.authText}\n【爱好】${p.hobbies.join('、') || '-'}\n【需求】商品: ${p.query || '按画像推荐'} | 预算上限: ${bStr} | 权重: ${p.priorityText} | 备注: ${p.notes || '无'}\n【回复语言】${p.respLang}\n【参考韩语词】${kws}`;
+    }
+
+    function renderResults() {
+      const p = getUserProfile();
+      const allMatches = computeRecommendations(p);
+      state.lastMatches = allMatches;
+      const tierLabels = tr('tierLabels');
+
+      const chips = [
+        `${tr('ageUnit', { n: p.age })} · ${p.genderText}`,
+        `${p.height}cm / ${p.weight}kg`,
+        p.regionText,
+        p.budget >= 9999999 ? tr('budgetChipAll') : tr('budgetChip', { n: (p.budget / 10000).toFixed(p.budget % 10000 ? 1 : 0) }),
+        tr('authShort')[p.auth] || ''
+      ].filter(Boolean);
+      document.getElementById('profileSummaryChips').innerHTML = chips.map(c =>
+        `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-medium">${escapeHtml(c)}</span>`
+      ).join('');
+
+      const filtered = state.tierFilter === 'all' ? allMatches : allMatches.filter(i => i.tier === state.tierFilter);
+      document.getElementById('resultCountText').textContent = tr('matchedCount', { n: filtered.length });
+
+      const tbody = document.getElementById('comparisonTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-sm">${tr('emptyTierMsg')}</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(item => {
+          const pNames = item.platforms.slice(0, 2).map(id => PLATFORMS.find(x => x.id === id)?.name.split(' ')[0] || id).join(' / ');
+          return `<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-slate-900 dark:text-white text-sm">${item.name[state.lang] || item.name.zh}</div>
+              <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">${tierLabels[item.tier]}</span>
+            </td>
+            <td class="py-3.5 px-4 font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap text-xs sm:text-sm"><div>${item.priceMin.toLocaleString()} ~ ${item.priceMax.toLocaleString()} ₩</div><span class="inline-block mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300">${tr('gradeCLabel')}</span></td>
+            <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">${item.unit[state.lang] || item.unit.zh}</td>
+            <td class="py-3.5 px-4 text-xs font-medium">${pNames}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button type="button" data-open-buy="${item.id}" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">${tr('btnDirectCompare')}</button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      const cards = document.getElementById('recommendationCards');
+      cards.innerHTML = filtered.map(item => {
+        const tierStyle = item.tier === 'value'
+          ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300'
+          : item.tier === 'budget' ? 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300'
+          : item.tier === 'premium' ? 'bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300'
+          : 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300';
+        const quickLinks = item.platforms.slice(0, 3).map(pid => {
+          const pf = PLATFORMS.find(x => x.id === pid);
+          if (!pf) return '';
+          return `<a href="${pf.url(item.koQuery)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">${pf.name.split(' ')[0]} ↗</a>`;
+        }).join('');
+        return `<article class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between gap-4 hover:border-indigo-400/70 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${tierStyle}">${tierLabels[item.tier]}</span>
+              <span class="text-xs font-bold">${item.priceMin.toLocaleString()}~${item.priceMax.toLocaleString()} ₩</span>
+            </div>
+            <h4 class="font-bold text-base leading-snug mb-1">${item.name[state.lang] || item.name.zh}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">${item.unit[state.lang] || item.unit.zh}</p>
+            <div class="text-xs p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 leading-relaxed">
+              <strong>${tr('trustPrefix')}</strong>${item.trust[state.lang] || item.trust.zh}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">${quickLinks}</div>
+            <button type="button" data-open-buy="${item.id}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1">
+              ${tr('btnOpenBuyModal')}
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+
+      document.querySelectorAll('[data-open-buy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = allMatches.find(x => x.id === btn.dataset.openBuy);
+          if (found) openBuyModal(found);
+        });
+      });
+
+      document.getElementById('generatedPromptPreview').textContent = generatePromptText(p, allMatches);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openBuyModal(item) {
+      document.getElementById('modalTierBadge').textContent = tr('tierLabels')[item.tier];
+      document.getElementById('modalTitle').textContent = item.name[state.lang] || item.name.zh;
+      document.getElementById('modalPrice').textContent = `${tr('modalPriceLabel')}${item.priceMin.toLocaleString()} ~ ${item.priceMax.toLocaleString()} KRW`;
+      document.getElementById('modalKoreanQuery').value = item.koQuery;
+      document.getElementById('modalTrustNote').innerHTML = `<strong>${tr('modalTrustPrefix')}</strong>${item.trust[state.lang] || item.trust.zh}`;
+      const allTargets = [...new Set([...item.platforms, 'coupang', 'naver'])].slice(0, 6);
+      document.getElementById('modalPlatformLinks').innerHTML = allTargets.map(pid => {
+        const pf = PLATFORMS.find(x => x.id === pid);
+        if (!pf) return '';
+        return `<a href="${pf.url(item.koQuery)}" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40 transition-all">
+          <div><div class="text-xs font-bold">${pf.name}</div><div class="text-[10px] text-slate-500 dark:text-slate-400">${pf.badge[state.lang] || pf.badge.zh}</div></div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
+        </a>`;
+      }).join('');
+      const m = document.getElementById('buyModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeBuyModal() {
+      const m = document.getElementById('buyModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function renderPortals() {
+      const q = (document.getElementById('portalQuickKeyword').value || document.getElementById('queryInput').value || '베스트').trim();
+      document.getElementById('portalGrid').innerHTML = PLATFORMS.map(pf => `
+        <a href="${pf.url(q)}" target="_blank" rel="noopener noreferrer"
+          class="group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-400 hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${pf.color} text-white font-bold text-xs flex items-center justify-center shrink-0">${pf.name.slice(0, 2).toUpperCase()}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${pf.badge[state.lang] || pf.badge.zh}</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors flex items-center justify-between">
+              <span>${pf.name}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60"></i>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${pf.desc[state.lang] || pf.desc.zh}</p>
+          </div>
+        </a>`).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderStaticHelpers() {
+      document.getElementById('safetyChecklist').innerHTML = tr('safetyItems').map((t, i) => `
+        <label class="flex items-start gap-2 cursor-pointer select-none">
+          <input type="checkbox" ${i < 2 ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+          <span>${t}</span>
+        </label>`).join('');
+
+      const labels = tr('csLabels');
+      document.getElementById('csTemplates').innerHTML = CS_TEXTS.map((text, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+          <div class="min-w-0">
+            <div class="font-semibold text-indigo-600 dark:text-indigo-400">${labels[idx]}</div>
+            <div class="truncate text-slate-600 dark:text-slate-400">${text}</div>
+          </div>
+          <button type="button" data-copy-cs="${encodeURIComponent(text)}" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white font-semibold shrink-0 transition-colors">${tr('btnCopy')}</button>
+        </div>`).join('');
+      document.querySelectorAll('[data-copy-cs]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(decodeURIComponent(btn.dataset.copyCs), tr('toastCopiedCs')));
+      });
+
+      const badgeMap = {
+        rose: 'bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300',
+        amber: 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
+        sky: 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300',
+        emerald: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300'
+      };
+      document.getElementById('calendarTips').innerHTML = tr('calendarTips').map(([tag, color, body]) => `
+        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+          <span class="px-2 py-0.5 rounded ${badgeMap[color]} text-[11px] font-bold shrink-0">${tag}</span>
+          <div>${body}</div>
+        </div>`).join('');
+
+      document.getElementById('faqList').innerHTML = tr('faqs').map(([q, a]) => `
+        <details class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <summary class="font-semibold text-sm cursor-pointer flex items-center justify-between gap-2 list-none">
+            <span>${q}</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${a}</p>
+        </details>`).join('');
+    }
+
+    function updateCalc() {
+      const aP = parseFloat(document.getElementById('calcAPrice').value);
+      const aS = parseFloat(document.getElementById('calcAShip').value) || 0;
+      const aC = parseFloat(document.getElementById('calcACoupon').value) || 0;
+      const aQ = parseFloat(document.getElementById('calcAQty').value);
+
+      const bP = parseFloat(document.getElementById('calcBPrice').value);
+      const bS = parseFloat(document.getElementById('calcBShip').value) || 0;
+      const bC = parseFloat(document.getElementById('calcBCoupon').value) || 0;
+      const bQ = parseFloat(document.getElementById('calcBQty').value);
+
+      const hasA = !Number.isNaN(aP) && aP >= 0;
+      const hasB = !Number.isNaN(bP) && bP >= 0;
+      const aTotal = hasA ? Math.max(0, aP + aS - aC) : 0;
+      const bTotal = hasB ? Math.max(0, bP + bS - bC) : 0;
+      const aValid = hasA && !Number.isNaN(aQ) && aQ > 0;
+      const bValid = hasB && !Number.isNaN(bQ) && bQ > 0;
+
+      document.getElementById('calcATotal').textContent = hasA ? formatKRW(aTotal) : '0 ₩';
+      document.getElementById('calcAUnit').textContent = aValid ? `${(aTotal / aQ).toFixed(1)} ₩` : '0.0 ₩';
+      document.getElementById('calcBTotal').textContent = hasB ? formatKRW(bTotal) : '0 ₩';
+      document.getElementById('calcBUnit').textContent = bValid ? `${(bTotal / bQ).toFixed(1)} ₩` : '0.0 ₩';
+
+      const v = document.getElementById('calcVerdict');
+      if (!aValid || !bValid) {
+        v.textContent = tr('calcEmpty');
+        return;
+      }
+      const aUnit = aTotal / aQ;
+      const bUnit = bTotal / bQ;
+      if (Math.abs(aUnit - bUnit) < 0.05) v.textContent = tr('calcTie');
+      else if (aUnit < bUnit) v.textContent = tr('calcWinA', { pct: ((bUnit - aUnit) / bUnit * 100).toFixed(1), diff: (bUnit - aUnit).toFixed(1) });
+      else v.textContent = tr('calcWinB', { pct: ((aUnit - bUnit) / aUnit * 100).toFixed(1), diff: (aUnit - bUnit).toFixed(1) });
+    }
+
+    function getSafeHttpUrl(raw, fallback) {
+      const val = (raw || '').trim();
+      return (val && (val.startsWith('https://') || val.startsWith('http://'))) ? val : fallback;
+    }
+
+    function isTemporaryPreviewUrl(url) {
+      if (!url) return true;
+      const lower = url.toLowerCase();
+      return lower.includes('usercontent.goog') || lower.includes('localhost') || lower.includes('127.0.0.1') || lower.startsWith('blob:') || lower.startsWith('file:') || lower.startsWith('about:') || lower.startsWith('data:');
+    }
+
+    function downloadFile(name, content, mime, toastMsg) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(toastMsg);
+    }
+
+    function applyAgentCfgToUI() {
+      const gpt = getSafeHttpUrl(state.agentCfg.gptUrl, 'https://chatgpt.com/');
+      const gem = getSafeHttpUrl(state.agentCfg.gemUrl, 'https://gemini.google.com/');
+      document.getElementById('openChatGptLink').href = gpt;
+      document.getElementById('openGeminiLink').href = gem;
+      document.getElementById('cfgSiteUrl').value = state.agentCfg.siteUrl || '';
+      document.getElementById('cfgGptUrl').value = (gpt === 'https://chatgpt.com/' && !state.agentCfg.gptUrl) ? '' : gpt;
+      document.getElementById('cfgGemUrl').value = (gem === 'https://gemini.google.com/' && !state.agentCfg.gemUrl) ? '' : gem;
+      document.getElementById('cfgApiUrl').value = state.agentCfg.apiUrl || '';
+    }
+
+    function loadAgentCfg() {
+      try {
+        const raw = localStorage.getItem('kshop_agent_cfg');
+        if (raw) state.agentCfg = { ...state.agentCfg, ...JSON.parse(raw) };
+      } catch (e) {}
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pGpt = params.get('gpt');
+        const pGem = params.get('gem');
+        const pSite = params.get('site');
+        if (pGpt && (pGpt.startsWith('https://') || pGpt.startsWith('http://'))) state.agentCfg.gptUrl = pGpt;
+        if (pGem && (pGem.startsWith('https://') || pGem.startsWith('http://'))) state.agentCfg.gemUrl = pGem;
+        if (pSite && (pSite.startsWith('https://') || pSite.startsWith('http://'))) state.agentCfg.siteUrl = pSite;
+      } catch (e) {}
+      applyAgentCfgToUI();
+    }
+
+    function saveAgentCfg() {
+      state.agentCfg.siteUrl = (document.getElementById('cfgSiteUrl').value || '').trim();
+      state.agentCfg.gptUrl = getSafeHttpUrl(document.getElementById('cfgGptUrl').value, 'https://chatgpt.com/');
+      state.agentCfg.gemUrl = getSafeHttpUrl(document.getElementById('cfgGemUrl').value, 'https://gemini.google.com/');
+      state.agentCfg.apiUrl = getSafeHttpUrl(document.getElementById('cfgApiUrl').value, '').replace(/\/+$/, '');
+      try { localStorage.setItem('kshop_agent_cfg', JSON.stringify(state.agentCfg)); } catch (e) {}
+      applyAgentCfgToUI();
+      document.getElementById('agentCfgStatus').textContent = tr('cfgSaved');
+      showToast(tr('toastSavedCfg'));
+    }
+
+    function buildShareableUrl() {
+      const custom = (state.agentCfg.siteUrl || '').trim();
+      const rawBase = custom ? getSafeHttpUrl(custom, '') : window.location.href.split('?')[0];
+      if (!rawBase || !rawBase.startsWith('http') || isTemporaryPreviewUrl(rawBase)) return '';
+      try {
+        const u = new URL(rawBase);
+        if (state.agentCfg.gptUrl && state.agentCfg.gptUrl !== 'https://chatgpt.com/') u.searchParams.set('gpt', state.agentCfg.gptUrl);
+        if (state.agentCfg.gemUrl && state.agentCfg.gemUrl !== 'https://gemini.google.com/') u.searchParams.set('gem', state.agentCfg.gemUrl);
+        return u.toString();
+      } catch (e) { return rawBase; }
+    }
+
+    function drawQrCode(url) {
+      const box = document.getElementById('shareQrBox');
+      box.innerHTML = '';
+      const target = (url || '').trim();
+      if (!target || isTemporaryPreviewUrl(target)) {
+        box.innerHTML = `<div class="text-center px-3 space-y-2"><div class="text-xs font-bold text-amber-600">${tr('qrBoxWarnTitle')}</div><div class="text-[11px] text-slate-500 leading-relaxed">${tr('qrBoxWarnBody')}</div><button type="button" id="modalDownloadIndexBtn" class="mt-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold">${tr('qrBoxDownloadBtn')}</button></div>`;
+        const b = document.getElementById('modalDownloadIndexBtn');
+        if (b) b.addEventListener('click', () => downloadFile('index.html', INITIAL_CLEAN_HTML, 'text/html;charset=utf-8', tr('toastDownloadedHtml')));
+        return;
+      }
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(box, { text: target, width: 168, height: 168, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+          return;
+        } catch (e) {}
+      }
+      box.innerHTML = `<span class="text-xs text-slate-500 text-center px-2">${tr('toastCopied')}</span>`;
+    }
+
+    function renderShareModalContent() {
+      document.querySelectorAll('.qr-tab').forEach(btn => {
+        const active = btn.dataset.qrTab === state.qrTab;
+        btn.className = active
+          ? 'qr-tab py-2 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-indigo-600 dark:text-indigo-400 transition-all'
+          : 'qr-tab py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition-all';
+      });
+      let url = buildShareableUrl();
+      let caption = tr('qrSiteDefaultCaption');
+      if (state.qrTab === 'gpt') { url = getSafeHttpUrl(state.agentCfg.gptUrl, 'https://chatgpt.com/'); caption = tr('qrGptCaption'); }
+      else if (state.qrTab === 'gem') { url = getSafeHttpUrl(state.agentCfg.gemUrl, 'https://gemini.google.com/'); caption = tr('qrGemCaption'); }
+      const valid = Boolean(url) && !isTemporaryPreviewUrl(url);
+      if (state.qrTab === 'site' && !valid) caption = tr('qrSitePreviewWarn');
+      document.getElementById('shareUrlInput').value = url;
+      document.getElementById('shareUrlInput').placeholder = tr('qrUrlPh');
+      document.getElementById('shareQrCaption').textContent = caption;
+      document.getElementById('shareDirectOpenLink').href = valid ? url : 'https://dash.cloudflare.com/';
+      document.getElementById('shareDirectOpenLink').textContent = valid ? tr('qrDirectOpen') : tr('qrDeployCloudflare');
+      document.getElementById('shareTelegramLink').href = valid ? `https://t.me/share/url?url=${encodeURIComponent(url)}` : 'https://t.me/';
+      document.getElementById('shareWhatsappLink').href = valid ? `https://wa.me/?text=${encodeURIComponent(url)}` : 'https://wa.me/';
+      drawQrCode(url);
+    }
+
+    function openShareModal(tab = 'site') {
+      state.qrTab = tab;
+      renderShareModalContent();
+      const m = document.getElementById('shareModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeShareModal() {
+      const m = document.getElementById('shareModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function init() {
+      try { if (localStorage.getItem('kshop_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const d = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('kshop_theme', d ? 'dark' : 'light'); } catch (e) {}
+      });
+      document.getElementById('siteLangSelect').addEventListener('change', e => {
+        state.lang = e.target.value;
+        applyAllLanguage();
+      });
+      document.getElementById('openShareBtn').addEventListener('click', () => openShareModal('site'));
+      document.getElementById('resultsQrBtn').addEventListener('click', () => openShareModal('gpt'));
+      document.getElementById('openShareFromSetupBtn').addEventListener('click', () => openShareModal('site'));
+
+      document.querySelectorAll('[data-step-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.stepTab);
+          if (target === 3) renderResults();
+          setStep(target);
+        });
+      });
+      document.querySelectorAll('[data-go-step]').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.goStep))));
+
+      ['genderSelect', 'heightInput', 'weightInput', 'shoeInput'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSizePreview);
+        document.getElementById(id).addEventListener('change', updateSizePreview);
+      });
+
+      document.getElementById('generateRecBtn').addEventListener('click', () => {
+        renderResults(); setStep(3);
+        document.getElementById('wizard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('heroQuickCompareBtn').addEventListener('click', () => {
+        document.getElementById('queryInput').value = state.lang === 'ko' ? '수분 선크림' : state.lang === 'en' ? 'Sunscreen' : '保湿防晒霜';
+        document.getElementById('categorySelect').value = 'beauty';
+        renderResults(); setStep(3);
+        document.getElementById('wizard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('copyPromptBtn').addEventListener('click', () => copyText(document.getElementById('generatedPromptPreview').textContent, tr('toastCopiedPrompt')));
+      document.getElementById('openAiModalBtn').addEventListener('click', () => {
+        document.getElementById('generatedPromptPreview').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        copyText(document.getElementById('generatedPromptPreview').textContent, tr('toastCopiedPrompt'));
+      });
+      document.getElementById('heroDownloadSkillBtn').addEventListener('click', () => downloadFile('korea-shopping-advisor-SKILL.md', SKILL_MD_EXPORT, 'text/markdown;charset=utf-8', tr('toastDownloadedSkill')));
+      document.getElementById('downloadSkillBtn2').addEventListener('click', () => downloadFile('korea-shopping-advisor-SKILL.md', SKILL_MD_EXPORT, 'text/markdown;charset=utf-8', tr('toastDownloadedSkill')));
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        document.getElementById('queryInput').value = '';
+        document.getElementById('notesInput').value = '';
+        state.hobbies = new Set(['skincare', 'living']);
+        state.tierFilter = 'all';
+        renderHobbies(); renderTierFilters(); updateSizePreview();
+        showToast(tr('toastReset'));
+      });
+
+      document.getElementById('closeBuyModal').addEventListener('click', closeBuyModal);
+      document.getElementById('buyModal').addEventListener('click', e => { if (e.target.id === 'buyModal') closeBuyModal(); });
+      document.getElementById('modalCopyQueryBtn').addEventListener('click', () => copyText(document.getElementById('modalKoreanQuery').value, tr('toastCopiedQuery')));
+
+      document.getElementById('closeShareModal').addEventListener('click', closeShareModal);
+      document.getElementById('shareModal').addEventListener('click', e => { if (e.target.id === 'shareModal') closeShareModal(); });
+      document.querySelectorAll('.qr-tab').forEach(btn => btn.addEventListener('click', () => { state.qrTab = btn.dataset.qrTab; renderShareModalContent(); }));
+      document.getElementById('shareUrlInput').addEventListener('input', e => {
+        const val = e.target.value.trim();
+        if (state.qrTab === 'site') { state.agentCfg.siteUrl = val; try { localStorage.setItem('kshop_agent_cfg', JSON.stringify(state.agentCfg)); } catch (err) {} }
+        drawQrCode(val);
+      });
+      document.getElementById('shareCopyBtn').addEventListener('click', () => copyText(document.getElementById('shareUrlInput').value, tr('toastCopied')));
+      document.querySelectorAll('[data-social-share]').forEach(btn => btn.addEventListener('click', () => copyText(document.getElementById('shareUrlInput').value, tr('toastShareVia', { app: btn.dataset.socialShare }))));
+
+      document.getElementById('saveAgentCfgBtn').addEventListener('click', saveAgentCfg);
+      document.getElementById('liveApiFetchBtn').addEventListener('click', fetchLiveFromBackend);
+      document.getElementById('copyConfiguredShareUrlBtn').addEventListener('click', () => copyText(buildShareableUrl(), tr('toastCopiedShare')));
+      document.getElementById('portalQuickKeyword').addEventListener('input', renderPortals);
+      document.querySelectorAll('.calc-input').forEach(inp => inp.addEventListener('input', updateCalc));
+
+      loadAgentCfg();
+      applyAllLanguage();
+      setStep(1);
+    }
+
+    async function fetchLiveFromBackend() {
+      const base = (state.agentCfg.apiUrl || '').replace(/\/+$/, '');
+      if (!base) {
+        showToast(tr('apiNotConfigured'));
+        document.getElementById('cfgApiUrl').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const q = (document.getElementById('queryInput').value || '드라이기').trim();
+      const statusEl = document.getElementById('resultCountText');
+      statusEl.textContent = tr('apiFetching');
+      try {
+        const res = await fetch(`${base}/api/search?q=${encodeURIComponent(q)}&display=8`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const rows = Array.isArray(data.items) ? data.items : [];
+        const tbody = document.getElementById('comparisonTableBody');
+        if (rows.length === 0) {
+          statusEl.textContent = tr('emptyTierMsg');
+          return;
+        }
+        tbody.innerHTML = rows.map(item => {
+          const title = escapeHtml(item.title || '');
+          const mall = escapeHtml(item.mall_name || '');
+          const grade = escapeHtml(item.evidence_grade || 'B');
+          const price = Number(item.price_krw || 0).toLocaleString();
+          const flags = Array.isArray(item.risk_flags) && item.risk_flags.length ? escapeHtml(item.risk_flags.join(', ')) : '-';
+          const href = getSafeHttpUrl(item.link, 'https://search.shopping.naver.com/');
+          const vetoBadge = item.veto ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">VETO</span>' : '';
+          return `<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-3.5 px-4"><div class="font-semibold text-sm">${title}${vetoBadge}</div><span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">${grade} · ${escapeHtml(item.verified_at || '')}</span></td>
+            <td class="py-3.5 px-4 font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap text-xs sm:text-sm">${price} ₩</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">${flags}</td>
+            <td class="py-3.5 px-4 text-xs font-medium">${mall}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap"><a href="${href}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">↗</a></td>
+          </tr>`;
+        }).join('');
+        statusEl.textContent = data.mode === 'offline_snapshot'
+          ? tr('apiSnapOk', { n: rows.length })
+          : tr('apiLiveOk', { n: rows.length });
+        showToast(statusEl.textContent);
+      } catch (e) {
+        statusEl.textContent = tr('apiError');
+        showToast(tr('apiError'));
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
