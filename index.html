@@ -156,6 +156,10 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
+            <button id="qcDirectScanBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+              <i data-lucide="scan-search" class="w-3.5 h-3.5"></i>
+              <span data-i18n="qcBtnDirectScan"></span>
+            </button>
             <button id="qcCopyPromptGemBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
               <span data-i18n="qcBtnGemini"></span>
@@ -172,6 +176,7 @@
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="qcHonestNote"></p>
         </div>
       </div>
+      <div id="qcDirectResults" class="hidden mt-5 pt-4 border-t border-emerald-200/70 dark:border-emerald-800/60"></div>
     </section>
 
 <section id="wizard" class="mt-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
@@ -729,7 +734,7 @@
         qcNamePh: '例如：라운드랩 선크림 50ml 或 拍图留空',
         qcPriceLabel: '店里看到的价 (KRW)',
         qcPricePh: '如 24000',
-        qcBtnGemini: '复制查史低指令 → 去 Gemini',
+        qcBtnDirectScan: '拍照直接出结果 (需接后端)', qcNeedPhoto: '请先拍一张商品照片或从相册选择', qcNeedApi: '请先在页面底部「FastAPI 后端地址」填入你的 Render 后端链接', qcScanning: '正在识图并查询 Naver 实时价格...', qcScanFailed: '识图比价失败，请确认后端地址与 API 密钥已配置', qcBtnGemini: '复制查史低指令 → 去 Gemini',
         qcBtnGpt: '复制指令 → 去 ChatGPT',
         qcHonestNote: '诚实说明：纯网页不会直接跨站发送图片或假造逐日曲线。点击上方按钮会自动复制「拍照查链接 + 公开历史价 + 真实评价」指令并打开 AI，把同一张照片粘贴进去即可；Olive Young / Naver / Coupang 按钮会按你输入的商品名直达比价。',
         qcClearPhoto: '清除', qcPopupBlocked: '已复制查价指令；浏览器拦截了弹窗，请手动打开 Gemini/ChatGPT 粘贴', qcToastCopied: '已复制极速查价指令！请在打开的 AI 中粘贴指令并附上照片',
@@ -901,7 +906,7 @@
         qcNamePh: '예: 라운드랩 선크림 50ml (사진만 올려도 OK)',
         qcPriceLabel: '매장 가격 (KRW)',
         qcPricePh: '예: 24000',
-        qcBtnGemini: '조회 프롬프트 복사 → Gemini',
+        qcBtnDirectScan: '사진 바로 조회 (백엔드 필요)', qcNeedPhoto: '먼저 상품 사진을 찍거나 업로드해 주세요', qcNeedApi: '하단 설정에 Render FastAPI 백엔드 주소를 먼저 입력하세요', qcScanning: '이미지 인식 및 Naver 실시간 가격 조회 중...', qcScanFailed: '조회에 실패했습니다. 백엔드 주소와 API 키 설정을 확인하세요', qcBtnGemini: '조회 프롬프트 복사 → Gemini',
         qcBtnGpt: '복사 → ChatGPT',
         qcHonestNote: '안내: 정적 웹페이지 특성상 이미지를 AI로 자동 전송하거나 가짜 가격 그래프를 만들지 않습니다. 버튼을 누르면 [구매 링크 + 공개 참고가/세일 주기 + 실사용 후기] 요청문이 복사되며, AI 창에 사진과 함께 붙여넣으면 됩니다.',
         qcClearPhoto: '삭제', qcPopupBlocked: '프롬프트를 복사했습니다. 팝업이 차단되어 Gemini/ChatGPT를 직접 열어 붙여넣어 주세요', qcToastCopied: '조회 프롬프트를 복사했습니다! 열린 AI 창에 사진과 함께 붙여넣어 주세요',
@@ -1072,7 +1077,7 @@
         qcNamePh: 'e.g. Round Lab Sunscreen 50ml',
         qcPriceLabel: 'Shelf price (KRW)',
         qcPricePh: 'e.g. 24000',
-        qcBtnGemini: 'Copy prompt → Gemini',
+        qcBtnDirectScan: 'Scan & compare (needs API)', qcNeedPhoto: 'Please take or upload a product photo first', qcNeedApi: 'Enter your Render FastAPI backend URL in Setup below first', qcScanning: 'Identifying product and checking live Naver prices...', qcScanFailed: 'Scan failed. Check your backend URL and API keys', qcBtnGemini: 'Copy prompt → Gemini',
         qcBtnGpt: 'Copy → ChatGPT',
         qcHonestNote: 'Honest limit: this static page cannot auto-send photos cross-domain or fabricate daily price curves. Buttons copy a ready-to-paste prompt asking the AI for verified links, public promo/low-price anchors, and real buyer reviews—just attach the same photo in chat.',
         qcClearPhoto: 'Clear', qcPopupBlocked: 'Prompt copied; popup was blocked—open Gemini/ChatGPT manually and paste', qcToastCopied: 'Copied quick-check prompt! Paste it with your photo in the AI chat',
@@ -2145,6 +2150,61 @@
         const win = window.open(safeUrl, '_blank', 'noopener,noreferrer');
         copyText(prompt, win ? tr('qcToastCopied') : tr('qcPopupBlocked'));
       }
+      document.getElementById('qcDirectScanBtn').addEventListener('click', async () => {
+        const file = qcPhotoInput.files && qcPhotoInput.files[0];
+        if (!file) { showToast(tr('qcNeedPhoto')); return; }
+        const base = (state.agentCfg.apiUrl || '').replace(/\/+$/, '');
+        if (!base) {
+          showToast(tr('qcNeedApi'));
+          document.getElementById('cfgApiUrl').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const box = document.getElementById('qcDirectResults');
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 py-2">${escapeHtml(tr('qcScanning'))}</div>`;
+        try {
+          const fd = new FormData();
+          fd.append('file', file);
+          if (qcShelfPrice.value.trim()) fd.append('shelf_price_krw', qcShelfPrice.value.trim());
+          const res = await fetch(`${base}/api/photo-check`, { method: 'POST', body: fd });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const idf = data.identified || {};
+          const items = Array.isArray(data.items) ? data.items : [];
+          if (data.query_ko) {
+            qcNameInput.value = data.query_ko;
+            updateQcLinks();
+          }
+          const titleLine = escapeHtml([idf.brand, idf.product_name_ko || idf.product_name_zh, idf.volume_or_spec].filter(Boolean).join(' · '));
+          const verdictLine = escapeHtml(data.verdict || '');
+          const cardsHtml = items.map(it => {
+            const t = escapeHtml(it.title || '');
+            const m = escapeHtml(it.mall_name || '');
+            const pr = Number(it.price_krw || 0).toLocaleString();
+            const href = getSafeHttpUrl(it.link, 'https://search.shopping.naver.com/');
+            const img = it.image_url ? getSafeHttpUrl(it.image_url, '') : '';
+            const thumb = img ? `<img src="${img}" alt="${t}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-14 h-14 object-cover rounded-lg border border-slate-200 dark:border-slate-700 shrink-0">` : '';
+            const flags = Array.isArray(it.risk_flags) && it.risk_flags.length ? `<div class="text-[10px] text-amber-700 dark:text-amber-300 mt-0.5">${escapeHtml(it.risk_flags.join(' / '))}</div>` : '';
+            return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">
+              ${thumb}
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold line-clamp-2">${t}</div>
+                <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">${Number(it.price_krw || 0) > 0 ? pr + ' ₩' : escapeHtml(it.evidence_grade || '↗')} <span class="font-medium text-slate-500">· ${m}</span></div>
+                ${flags}
+              </div>
+            </a>`;
+          }).join('');
+          box.innerHTML = `<div class="mb-3 p-3 rounded-xl bg-white/90 dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/60">
+            <div class="text-sm font-extrabold text-slate-900 dark:text-white">${titleLine || '-'}</div>
+            <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 mt-1">${verdictLine}</div>
+            ${idf.promo_note ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(idf.promo_note)}</div>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${cardsHtml}</div>`;
+        } catch (err) {
+          box.innerHTML = `<div class="text-xs font-semibold text-rose-600 dark:text-rose-400 py-2">${escapeHtml(tr('qcScanFailed'))}</div>`;
+          showToast(tr('qcScanFailed'));
+        }
+      });
       document.getElementById('qcCopyPromptGemBtn').addEventListener('click', () => triggerQuickCheck(state.agentCfg.gemUrl || 'https://gemini.google.com/'));
       document.getElementById('qcCopyPromptGptBtn').addEventListener('click', () => triggerQuickCheck(state.agentCfg.gptUrl || 'https://chatgpt.com/'));
 
